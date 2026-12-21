@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Understanding Decision Models · Yusuf Goolamabbas</title>
+<link rel="stylesheet" href="guide.css"><script defer src="records.js"></script><script defer src="recordings.js"></script><script defer src="guide.js"></script></head>
+<body id="top">
+<header><div class="wrap row"><a class="brand" href="#top"><svg viewBox="0 0 36 32" width="36" height="32" aria-hidden="true"><path stroke="currentColor" fill="none" stroke-width="2.5" d="M6 16H14Q19 16 19 11T24 6H30M14 16Q19 16 19 21T24 26H30"/><circle cx="6" cy="16" r="5" fill="currentColor"/><circle cx="30" cy="6" r="5" fill="#a9522c"/><circle cx="30" cy="26" r="5" fill="currentColor"/></svg>Yusuf Goolamabbas</a><span class="eyebrow">Private preview</span></div></header>
+<section class="cover"><div class="wrap covergrid"><div><div class="eyebrow">A living guide · December 2026</div>
+<h1>Understanding<br>Decision Models</h1>
+<p>A customer writes, “It still hasn’t arrived.” Could an app tell when to chase a missing bank card? What else could it learn from the same message?</p>
+<a class="start" href="#message">Open the inbox</a></div>
+<svg class="art" viewBox="0 0 470 385" aria-hidden="true">
+<defs><pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="#a6d4bd"/></pattern><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M1 0V6" stroke="#17473b" stroke-width="1.5"/></pattern></defs>
+<circle cx="195" cy="200" r="156" fill="#e9b659"/><circle cx="195" cy="200" r="174" stroke="#c2dec7" stroke-dasharray="2 8" fill="none"/><path d="M26 180a150 150 0 0 0 201 165L185 191Z" fill="url(#hatch)"/><path d="M245 38H450V324H245Z" fill="url(#dots)" opacity=".32"/>
+<g fill="none" stroke="#fff3cf" stroke-width="4"><path d="M233 203H300Q325 203 325 178V108Q325 82 348 82H385M300 203Q325 203 325 228V282Q325 307 350 307H396"/></g>
+<circle cx="325" cy="203" r="11" fill="#ed9867" stroke="#133f36" stroke-width="4"/>
+<g transform="rotate(-9 145 200)" stroke="#153f35" stroke-width="4" stroke-linejoin="round"><path fill="#153f35" d="M36 176L155 90 272 176V325H36Z"/><path fill="#e08a5c" d="M36 166L155 80 272 166V315H36Z"/>
+<rect x="63" y="104" width="184" height="180" rx="5" fill="#fff7df"/><path d="M85 131H140M85 151H223M85 170H193M85 189H215" stroke-width="6" stroke-linecap="round"/>
+<path fill="#9dd1b7" d="M36 166L154 251 272 166V315H36Z"/><path fill="#cce5ca" d="M36 315L140 238Q154 227 169 238L272 315Z"/></g>
+<g transform="rotate(7 396 82)"><rect x="348" y="39" width="100" height="96" rx="13" fill="#fcf4d9" stroke="#153f35" stroke-width="4"/><path fill="#e88e5d" d="M350 65V51Q350 41 361 41H435Q446 41 446 52V65Z"/><path d="M372 32V51M424 32V51" stroke="#fbf0ce" stroke-width="7" stroke-linecap="round"/><path d="M375 98L390 112 418 82" stroke="#215446" stroke-width="8" fill="none"/></g>
+<g transform="rotate(-5 397 305)"><path d="M359 265H437Q453 265 453 281V323Q453 341 436 341H399L370 361V341H359Q342 341 342 325V282Q342 265 359 265Z" fill="#fdf4d6" stroke="#153f35" stroke-width="4"/><path d="M368 302H428" stroke="#164638" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 18"/></g>
+</svg></div></section>
+<nav aria-label="Chapters"><div class="wrap"><a href="#message">The inbox</a><a href="#ask">The request</a><a href="#rules">Criteria</a><a href="#watch">Video &amp; audio</a><a href="#models">Choosing a model</a><a href="#cost">Cost</a></div></nav>
+<main>
+<section id="message">
+<div class="eyebrow">The inbox</div><h2>Has the bank missed its promise?</h2>
+<p>It’s Thursday. You work at a bank and a customer is waiting for a replacement card. Before you call the delivery team, you look back at Monday’s conversation.</p>
+<div class="panel thread">
+<div class="row"><b>Replacement card</b><span class="tag">Same week</span></div>
+<div class="chat"><small>Bank · Monday</small>Your replacement card should arrive by <b id="due">Friday</b>.</div>
+<div class="chat customer"><small>Customer · Thursday</small>It still hasn’t arrived.</div>
+<div class="set"><span>Promised delivery</span><div class="switch" id="days" role="group" aria-label="Promised delivery in the conversation"><button>Wednesday</button><button>Friday</button></div></div>
+<div class="result" id="outcome" aria-live="polite"></div>
+</div>
+<p>Switch the promised day. The customer’s words stay exactly the same. I’d reply to them either way, but I’d only chase the delivery team if the promised day had passed.</p>
+<p>My first question was “Has the customer waited longer than expected?” Then I realised I hadn’t said whose expectations I meant. A customer can be worried even when the bank still has time to deliver.</p>
+<h3>Two questions, two different jobs</h3>
+<p>A <strong>decision model</strong> is an AI model that answers questions in a form an app can use directly. You can ask several types of questions. We’ll start with a yes or no question. The model can return a number between 0 and 1, its estimate of how likely the answer is to be yes.</p>
+<p>We sent the conversation to TypeSafe’s Jev 1.16 and asked two questions in one request. Does the customer sound concerned? Has the bank missed the promised delivery date? Switch the day to see how Jev answered each one.</p>
+<div class="panel" id="firstRun"><div class="eyebrow" id="which"></div><p class="context"><b>Customer on Thursday</b> · “It still hasn’t arrived.”</p>
+<div class="set"><span>Promised delivery</span><div class="switch" id="chartDays" role="group" aria-label="Promised delivery for Jev’s answers"><button>Wednesday</button><button>Friday</button></div></div><div id="meters" aria-live="polite"></div>
+<p id="calendar"></p><p class="fine">Recorded results. Changing the day here switches between two earlier requests. Nothing you do in this guide calls a model.</p></div>
+<p>“Still” suggests impatience to me. Someone else might hear a neutral update. I can check a deadline against a calendar. I can’t check how the customer feels without asking them.</p>
+<p>If your database already holds the dates, compare them in code. Here the promise was buried in a conversation. That’s where I started to see a use for a model.</p>
+</section>
+<section id="ask"><div class="eyebrow">The request</div><h2>How do you describe the job?</h2>
+<p>Suppose your team wants fewer messages to investigate. You could ask the model a narrower question. Or you could keep the question and ask the app to send only the strongest matches. You can <a href="#inboxTest">try both in the inbox</a>.</p>
+<p>Start with what you’d give a colleague who had to decide. They’d need the conversation, a question and some guidance about what counts. An app also needs to know what shape the answer will take.</p>
+<dl class="terms"><dt>Evidence <code>state</code> or <code>input</code></dt><dd>The bank’s promise and the customer’s reply, including the days. Jev and Perplexity call this <code>state</code>. Gemini Decision 2 calls it <code>input</code>.</dd>
+<dt>Answer type <code>type</code></dt><dd>For a yes or no question, these models use the name <code>noul</code>. They return the probability of yes. Your app decides when to act on it.</dd>
+<dt>Question <code>instructions</code></dt><dd>Had the promised delivery date already passed when the customer wrote?</dd>
+<dt>What counts <code>criteria</code></dt><dd>Count a reply after the promised day. A message on the day itself is too early. For this example we also decided to leave out messages with missing dates.</dd></dl>
+<p>With <code>noul</code> you can leave the criteria out. If the difference between “on Friday” and “after Friday” affects what your team does, I’d spell it out.</p>
+<details><summary>See the full Jev request and response for <span id="jsonDay">Friday</span></summary><p>JSON is a way to send named pieces of information. Look for <code>concern</code> and <code>deadline</code> under <code>questions</code>. Those names return under <code>answers</code>. The two numbers are independent estimates and don’t have to add up to one.</p><div class="exchange" id="jevBox"><p class="context"><b>Customer on Thursday</b> · “It still hasn’t arrived.”</p><div class="set"><span>Promised delivery</span><div class="switch" id="jsonDays" role="group" aria-label="Promised delivery for the Jev request and response"><button>Wednesday</button><button>Friday</button></div></div><p id="jevRead" class="context" aria-live="polite"></p><div id="jev"></div></div></details>
+<h3>What type of answer does your app need?</h3>
+<blockquote>“My replacement card was due yesterday. I fly tonight and have no other way to pay.”</blockquote>
+<p>I’d want three things from this message. Is there a delay? Who should help? And how soon? We sent this example once to Perplexity Decider Flash 1.3 with three questions.</p>
+<div class="panel types">
+<div><span><code>noul</code> Is the card late?</span><strong>66.5% yes</strong><p>We asked whether the wait was longer than expected. We could flag the order for investigation.</p></div>
+<div><span><code>choice</code> Who should help?</span><strong>Cards</strong><p>We gave each possible team a name and a description of its work. The model chose cards over transfers and refunds.</p></div>
+<div><span><code>score</code> How urgent is it?</span><strong>1.99 / 2</strong><p>Our ordered list ran from general information (0) to routine help (1) to immediate attention (2). A score can fall between levels. I’d move this message to the front of the queue.</p></div></div>
+<p>Urgency and certainty are different. “I fly tonight” explains why we might need to act quickly. It doesn’t make the delivery date any more certain.</p>
+<h3>Who names the teams?</h3>
+<p>We did. In the request, we called the question <code>team</code> and used <code>choice</code> to give the model three options. Under <code>criteria</code>, we wrote what each team handles.</p>
+<div class="routeMap"><div><small>Options we supplied</small><div class="chips"><code>cards</code><code>transfers</code><code>refunds</code></div></div><div><small>Option the model selected</small><code>cards</code></div></div>
+<p>Look for <code>team</code> in both columns below. In the request, <code>type</code> tells the model to choose. In the response, <code>choice</code> tells the app which team it chose. The same three names appear under <code>probabilities</code>.</p>
+<div class="exchange" id="teamExample"><small>Perplexity Decider Flash 1.3 · Three questions in one request</small><p class="context">“My replacement card was due yesterday. I fly tonight and have no other way to pay.”</p><div id="flash"></div></div>
+<p>The model gave <code>cards</code> a probability of 99.4%. The app can use that label to route the enquiry. The separate <code>confidence</code> field is the provider’s measure of certainty. Neither number proves the choice is correct.</p>
+<p>For the <code>urgency</code> question we used <code>score</code>. Its criteria are an ordered list, from general information to immediate attention. That’s why the model could return a number between 0 and 2.</p>
+</section>
+<section id="rules"><div class="eyebrow">Criteria</div><h2>Whose expectations count?</h2>
+<p>It’s Thursday again. This time a customer is waiting for a bank transfer. Here’s the whole conversation we wrote for this test.</p>
+<div class="panel thread">
+<div class="row"><b>Bank transfer</b><span class="tag">Same week</span></div>
+<div class="chat"><small>Bank · Monday</small>We promise delivery by Friday.</div>
+<div class="chat customer"><small>Customer · Monday</small>Can I track it online?</div>
+<div class="chat customer"><small>Customer · Thursday</small>The transfer hasn’t arrived.</div></div>
+<p>The bank still has a day to deliver. But <strong>has the customer already waited longer than they expected?</strong></p>
+<p>You might reasonably use Friday. It’s the only date the bank gave them. You might also want to ask the customer. All they said on Monday was that they wanted to track the transfer.</p>
+<p>This time we used <code>choice</code> to describe the wait. We named the options <code>longer</code>, <code>within</code> and <code>insufficient</code>. That last option lets the model tell us the conversation doesn’t establish what the customer expected.</p>
+<h3>One conversation, two readings</h3>
+<div class="contrast originals"><div><small>Jev 1.16</small><strong>Within expectations</strong><span>92–94%</span></div><div><small>Gemini Decision 2</small><strong>Insufficient information</strong><span>89.4%</span></div></div>
+<p>Each percentage is the probability the model gave its chosen answer. We asked three times. Jev’s estimate varied a little. Neither model changed its answer.</p>
+<p>Before choosing between these readings, I’d ask the support team one question. <strong>May we use the bank’s promise as the customer’s expectation?</strong></p>
+<p>We’d left that out. The criteria described the three answers, but they didn’t say whose word to take about the date.</p>
+<h3>Set the rule for the support team</h3>
+<p>Keep the conversation and the question exactly as they were. Try each policy below to see what happened when we added it to the criteria.</p>
+<div class="panel policy" id="policyDemo"><p class="context"><b>Bank transfer</b> · The bank promised Friday. On Monday the customer asked about tracking. On Thursday they said the money hadn’t arrived. Had they waited longer than they expected?</p>
+<small>What should count as evidence?</small>
+<div id="policies" role="group" aria-label="Choose a rule for the bank transfer">
+<button>Use the bank’s promise</button><button>Require the customer’s own words</button>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<p id="policyRule"></p>
+<div id="policyResults"></div>
+<p id="policyRead"></p>
+</div>
+<button class="minor" id="noRule">Show the original disagreement</button>
+</div>
+<h3>What changed in the request?</h3>
+<p>We edited just one description, the one for <code>insufficient</code>. Choose a policy below to see the sentence we added in gold. The model’s selection is highlighted in the response.</p>
+<div class="exchange" id="policyExchange"><p class="context"><b>Bank transfer</b> · The bank promised Friday. On Monday the customer asked about tracking. On Thursday they said the money hadn’t arrived. Had they waited longer than they expected?</p>
+<div class="switch" id="jsonPolicies" role="group" aria-label="Policy for the recorded request"><button>Original</button><button>Use the bank’s promise</button><button>Require the customer’s own words</button></div>
+<div class="pickers"><label>Model<select id="policyModel"><option>Jev 1.16</option><option>Gemini Decision 2</option><option>Perplexity Standard 1.3</option><option>Perplexity Flash 1.3</option></select></label><label>Recorded call<select id="policyRun"><option>1 of 3</option><option>2 of 3</option><option>3 of 3</option></select></label></div>
+<p id="policyTag" aria-live="polite"></p><div id="policyPair"></div></div>
+<p>When we allowed the bank’s promise to stand in for the customer’s expectation, Gemini changed its answer. When we required the customer’s own words, Jev changed its answer. <strong>Jev and Gemini agreed under both policies.</strong></p>
+<p>That gives me a practical way to write criteria. Find a case where two colleagues could disagree. Ask each what evidence they used. If one relied on the bank’s promise and the other wanted to hear from the customer, decide which rule your team wants to follow. Put that rule in the request.</p>
+<h3>Would another model follow the same rule?</h3>
+<p>We tried both versions of Perplexity Decider 1.3 on the same transfer. Both accepted Friday when we allowed them to. Here’s what happened when we required the customer to tell us what they expected.</p>
+<div class="panel specimen"><small>Require the customer’s own words</small>
+<div class="policyRow"><b>Standard</b><span>Insufficient information</span><strong>55.2%</strong></div>
+<div class="policyRow"><b>Flash</b><span>Within expectations</span><strong>70.5%</strong></div></div>
+<p>Flash still chose “within expectations” on all three attempts. If I were building this app, I’d include this conversation in the tests for any model I might use. A clear rule gives you something specific to test. Here, the same rule produced different answers.</p>
+<details id="policyData"><summary>See the exact criteria and all four models’ answers</summary>
+<p>We sent each conversation on its own. The question and the first two descriptions stayed fixed. We added one of the two policy sentences to the description of <code>insufficient</code>. Each request contained only one policy, or neither for the original test.</p>
+<div id="definitions"></div>
+<p>Each answer below shows its probability across three calls. A range means the probability varied. The selected answer stayed the same across repetitions. A choice can win with less than 50% when the other two options each get less.</p>
+<div id="allPolicies"></div>
+<p class="fine">36 recorded calls on one invented conversation. Repeating the same input checks consistency on that input. It doesn’t establish how often a model will follow a rule in other conversations. We didn’t test other ways of wording or placing these policies.</p></details>
+<h3>Who decides when to investigate?</h3>
+<p>Suppose your team gives every customer a reply and keeps a separate list for cases that deserve a second look. Which messages go on that list?</p>
+<p>Here’s a message from <a href="https://huggingface.co/datasets/PolyAI/banking77">Banking77</a>, a public collection of banking enquiries.</p>
+<blockquote class="letter">“Why isn't a recent refund on my statement?”</blockquote>
+<p>We had only the message. We asked Perplexity Standard a yes or no question (<code>noul</code>) about whether the customer had waited longer than expected. We told it to count reports of delays and to leave out routine questions about timing.</p>
+<div class="panel specimen"><small>The model’s answer</small>
+<div class="reading"><strong>57.98%</strong><span>Estimated probability of “yes” for the refund enquiry.</span></div>
+<p>That’s the answer the app receives. Now the support team chooses a minimum probability for a review. This is the <strong>threshold</strong>.</p>
+<small>The app’s rule</small>
+<div class="measure"><span>Review at 50% or above</span><b>On the list</b></div>
+<div class="measure"><span>Review at 70% or above</span><b>Off the list</b></div></div>
+<p>Both rows use the same answer. The threshold lives in our app. We can move it as often as we like without calling the model again.</p>
+<h3>One fewer message on the list</h3>
+<p>We asked Perplexity Standard “Has this customer already experienced a longer wait than they expected?” for each of the 3,080 messages in the Banking77 test set. We kept the app’s threshold at 50%. This time we changed what we told the model.</p>
+<div class="panel overlap"><small>Messages selected for a second look</small>
+<div class="setrow"><b>Question alone · 204</b><div><span>188 on both lists</span><strong>16 only here</strong></div></div>
+<div class="setrow"><b>Same question with criteria · 203</b><div><span>188 on both lists</span><strong>15 only here</strong></div></div></div>
+<p>Just looking at the totals, I’d have thought the criteria made very little difference. Then I compared the messages. <strong>16 came off the list and 15 went on.</strong> I’d want to read those 31 before deciding which list I’d use.</p>
+<p>Here’s one of the 15 messages the model added when we supplied criteria. It appears here exactly as it did in Banking77.</p>
+<blockquote class="letter" id="atm-example">“My ATM got stuck and I'm not sure what to do.”</blockquote>
+<p>A stuck ATM needs attention. But how long has this customer been waiting? The message doesn’t say.</p>
+<p>We first asked Perplexity Standard a yes or no question about an unexpected wait. It gave “yes” an 8% probability. When we added criteria that included the word “stuck”, that estimate rose to 63%. At our 50% threshold the message went on the list.</p>
+<h3>How can the model report missing information?</h3>
+<p>We wanted to distinguish two situations. A customer might say the wait is still within the time they expected. Or they might give us no indication of how long they expected to wait.</p>
+<p>So we rewrote the question and switched from <code>noul</code> to <code>choice</code>. We gave the model three options. The wait was <code>longer</code> than expected, it was <code>within</code> expectations, or there was <code>insufficient</code> information to tell. <strong>The model selected one of those options.</strong></p>
+<div class="exchange" id="atmExchange"><small>Perplexity Decider Standard 1.3</small><p class="context">“My ATM got stuck and I'm not sure what to do.”</p>
+<div id="atmModes" class="switch" role="group" aria-label="Recorded ATM requests"><button>Yes or no</button><button>Yes or no with criteria</button><button>Three options</button></div>
+<p id="atmTag" aria-live="polite"></p><div id="atmPair"></div></div>
+<p>In the three-option response, the model selected <code>insufficient</code> and assigned it a probability of 95.8%. That tells the app something useful. If the length of the wait matters, someone needs to ask the customer.</p>
+<p>The earlier 63% was the estimate for “yes”. The 95.8% belongs to a different answer to a reworded question. We can’t compare the two numbers as a measure of improvement.</p>
+<details id="inboxTest"><summary>Try the inbox with all 3,080 messages</summary>
+<p>Here you can change the criteria we gave Perplexity Standard about unexpected waits and the threshold our app uses for review. The model answered the same yes or no question in all three versions.</p>
+<p>Look at “Why isn't a recent refund on my statement?” With the original criteria its estimate is 57.98%. Raise the threshold to 70%. The refund leaves the list. Keep 70% and select “Question alone”. The refund comes back because the estimate is now 80.09%.</p>
+<div class="panel lab"><div class="eyebrow">3,080 messages · Three shown below</div>
+<h3>Has this customer already experienced a longer wait than they expected?</h3>
+<div class="switch" id="criteria"><button>Question alone</button><button>Original criteria</button><button>Revised criteria</button></div>
+<p id="criteriaText"></p>
+<div class="row"><label for="cut">Threshold for review</label><b id="pct"></b></div><input type="range" id="cut" min="0" max="100" value="50">
+<div id="queue" aria-live="polite"></div>
+<button class="minor" id="restore">Reset to original criteria at 50%</button></div>
+<p>For a different comparison, reset the inbox to the original criteria at 50%. Keep that threshold and select “Revised criteria”. We tried to distinguish delays from mechanical problems. Compared with the original criteria, 38 messages left the list and two joined. The ATM enquiry came off, along with “i have not received my card”. If you’d investigate every missing card, you might want a separate question for that.</p>
+<p>We can check which messages moved. Without the transaction histories, we can’t tell how many payments or deliveries were actually late.</p></details>
+<p>Sometimes you can get the missing evidence by looking somewhere else. For a refund, you might check the payment record. For the invitation that follows, you can see something a listener would miss.</p>
+</section>
+<section id="watch"><div class="eyebrow">Video &amp; audio</div><h2>What would someone miss if they only listened?</h2>
+<p>I host roundtables. Suppose I want to offer a recording to people who listen while travelling. If a guest shares their screen, how do I find the moments where I need to add a spoken explanation or a note?</p>
+<p>We made two versions of a short invitation. The host says exactly the same words in each one. Only the slide changes. Play each version and listen for how to register.</p>
+<div class="panel screening">
+<div class="switch" id="slides" role="group" aria-label="Registration instructions on the slide"><button>With registration line</button><button>Without it</button></div>
+<div class="screenGrid"><div>
+<video id="film" src="01.mp4" poster="01.png" controls playsinline preload="metadata" aria-label="Invitation to a conversation about independent publishing"></video>
+<button class="minor" id="replay">Play from the start</button></div>
+<div><strong>Did the host say how to register?</strong>
+<div class="answers" id="speech" aria-live="polite"></div>
+<p class="fine">Each model received the video with sound.</p>
+<p id="line" aria-live="polite"></p></div></div>
+<details><summary>Read the spoken words and the selected slide</summary><p><b>Host</b> “Join us on Friday, the twelfth of March. I’ll be talking to two independent publishers about starting a magazine.”</p><p id="card"></p></details>
+<div class="listen"><b id="noteTitle">What I’d add for listeners</b><p id="note" aria-live="polite"></p></div>
+</div>
+<p>Gemini answered “no” for both videos. HeyGen answered “yes” when the slide showed how to register and “no” when we removed that line. We checked that the two soundtracks were identical. The answers alone can’t tell us why HeyGen’s answer changed.</p>
+<h3>How much would an editor have to check?</h3>
+<p>We made eight pairs of recordings. In six of the 16 clips a date or a way to register appeared on screen without being said aloud. The other ten had no such gap. We asked separately what the host said and what the viewer could see.</p>
+<p>With only a transcript, our app asked for a review whenever either detail was missing from the speech. With pictures too, it could check whether the missing detail was visible. Here’s how the review list changed.</p>
+<div class="panel"><p class="context"><b>6 of 16 clips</b> showed a date or registration instructions that the listener couldn’t hear. Which of those six did each model help us find?</p><div class="switch" id="formats" role="group" aria-label="What each model received"><button>Transcript</button><button>Transcript + slide</button><button>Full video</button></div>
+<div id="review" aria-live="polite"></div><p class="fine">One mark per clip. Green means a genuine gap found, gold an unnecessary review, red a missed gap and grey a clip correctly left alone.</p></div>
+<p>With the transcript and slide together, both models found all six gaps with no extra reviews. With the finished video, Gemini found all six and HeyGen found none. In those six clips HeyGen reported the missing detail as spoken.</p>
+<p>If I already had the right slide alongside an accurate transcript, I’d try those first. If someone sent me only the finished recording, I’d try Gemini on a few clips before investing in a way to match slides to speech.</p>
+<details><summary>How we checked the recordings</summary><p>We wrote eight invitations, generated the speech with Fish Audio Drama 3 and made two static cards for each. We listened to the recordings and checked the cards before running either model. Each clip lasts about eight or nine seconds.</p>
+<p>We sent each verified transcript once per model. We then tested each transcript with its card, and each video with its sound. We used Gemini Decision 2 directly at low media resolution and HeyGen Decision 1 Turbo through OpenRouter. The app could send unclear answers to review. Neither model chose that option.</p>
+<p>A simple checklist for spoken dates and booking words would have sent 12 clips for review, including all six gaps. Searching for “on screen”, “slide” or “as you can see” found only two of the six. If the goal is to make every invitation complete, I’d use a checklist even when the viewer missed the information too.</p>
+<p>With static slides, we’ve made the job easier. We haven’t tested moving slides, automatic transcription errors or finding the relevant moment in an hour-long roundtable.</p></details>
+</section>
+<section id="models"><div class="eyebrow">Choosing a model</div><h2>What would make you switch?</h2>
+<p>TypeSafe’s Jev was the first decision model I heard about. My first thought was “Isn’t this a fancy classifier?” A classifier sorts things into categories. That’s useful, but it left me wondering what I’d gain by trying another model.</p>
+<p>I’d start with the evidence I have and the action I want to take. A support conversation, a promise in a meeting and a recording of a talk all call for different checks.</p>
+<h3>Would you act on the same messages?</h3>
+<p>Take the customer who wrote on Thursday, “It still hasn’t arrived.” We sent the bank’s promise and that reply with both questions in one request. These percentages are the models’ estimates of yes on the first run.</p>
+<div class="panel"><p class="context"><b>Customer on Thursday</b> · “It still hasn’t arrived.”</p><div class="set"><span>Promised delivery</span><div class="switch" id="compare" role="group" aria-label="Promised delivery for the five-model comparison"><button>Wednesday</button><button>Friday</button></div></div>
+<table><thead><tr><th>Model</th><th>Sounds concerned?</th><th>Deadline passed?</th></tr></thead><tbody id="bank"></tbody></table><p id="bankNote" class="fine" aria-live="polite"></p></div>
+<p>Across four versions of the conversation, three runs and five model versions, all 60 deadline answers agreed with the calendar at a 50% threshold. On the two Thursday conversations, Gemini alone put the chance of concern below 50% both times. We have no independent measure of the customer’s feelings.</p>
+<h3 id="locate">Which words created the reminder?</h3>
+<p>Suppose your app reminds you about promises you’ve made in a chat. You tap “Send Jo the slides”. Where should the app take you in the conversation?</p>
+<div class="panel thread" id="slideThread">
+<div class="row"><b>Jo and Mina</b><span id="slideBadge"></span></div>
+<div id="slideChat"></div>
+<button id="add" aria-pressed="false">Add Mina’s next message</button>
+<div id="reminder" class="result" aria-live="polite"></div>
+</div>
+<p>We sent Perplexity Decider Standard 1.3 the chat once with two questions. We named them <code>status</code> and <code>words</code>.</p>
+<dl class="terms"><dt>Does Mina still owe Jo the slides?</dt><dd>For <code>status</code>, we used <code>choice</code>. We supplied three options. The promise is still <code>open</code>, it’s <code>closed</code>, or Mina made no promise at all (<code>none</code>).</dd>
+<dt>Where did Mina make the promise?</dt><dd>For <code>words</code>, we used <code>locate</code>. We asked for the original sentence, even if Mina later kept her promise. The model returned the words and their position in the chat. That stretch of text is called a <strong>span</strong>.</dd></dl>
+<p>Here’s how the app uses the two numbers in the response to highlight Mina’s sentence.</p>
+<div class="panel spanCard">
+<small>Original text · positions counted from zero</small>
+<div id="spanSource"></div>
+<p>Start at position <code>37</code>, the “I” in “I'll”. Stop just before position <code>58</code>. That gives us 21 characters, including the full stop. Spaces, speaker names and line breaks all count.</p></div>
+<p>Switch between the two recorded calls below. In the second request we added Mina’s reply to <code>state</code> and sent the whole chat again. Both questions stayed the same.</p>
+<div class="exchange" id="slideExample"><small>Perplexity Decider Standard 1.3 · One request per version</small>
+<div id="slideModes" class="switch" role="group" aria-label="Which version of the chat?"><button>Before Mina’s update</button><button>After Mina’s update</button></div>
+<div class="slideKey" aria-live="polite"><span>Reminder status <b id="slideStatus"></b></span><span>Original promise <b id="slideRange"></b></span></div>
+<div id="slidePair"></div>
+</div>
+<p>After “Sent them just now”, the model changed <code>status</code> from <code>open</code> to <code>closed</code>. The original promise still starts at 37 and ends just before 58. The app can clear the reminder and still take Mina back to the words that created it.</p>
+<p>We decided that Mina saying she’d sent the slides was enough to close the reminder. If Jo needs confirmation that the file arrived, we’d need a reply from Jo or a delivery record.</p>
+<h3>Would the AI you already use do just as well?</h3>
+<p>We tried a different job on the 3,080 banking messages. Find reports of cash machines paying out the wrong amount. Banking77 puts 40 messages in that category, so we had something to compare our lists against.</p>
+<blockquote>“I asked for 100 but only got 20.”</blockquote>
+<p>All four AI models picked up this message. A search for words like “cash”, “ATM” and “withdraw” missed it. Without more context I couldn’t be sure it was about a cash machine either.</p>
+<table><thead><tr><th>Method</th><th>Found of 40</th><th>Others flagged</th><th>Cost in US cents</th></tr></thead>
+<tbody><tr><th>Word search</th><td>33</td><td>311</td><td>0</td></tr>
+<tr><th>Perplexity Standard 1.3</th><td>37</td><td>7</td><td>0.79¢</td></tr>
+<tr><th>Jev 1.14</th><td>36</td><td>7</td><td>4.73¢</td></tr>
+<tr><th>Gemini Decision 2</th><td>32</td><td>1</td><td>4.03¢</td></tr>
+<tr><th>Gemini 3.5 Flash-Lite</th><td>38</td><td>6</td><td>14.58¢</td></tr></tbody></table>
+<p class="fine">“Others flagged” counts messages filed under other topics. Costs cover model calls for the whole inbox at the rates used on 19 December 2026.</p>
+<p>Flash-Lite is a general-purpose language model. We asked it to answer in structured JSON. It and Perplexity each left 44 messages to read, with 43 in common. Flash-Lite cost about 18 times as much. Across this inbox the difference was about 14 US cents.</p>
+<p>I’d want to read the two messages they disagreed about before switching. And I’d look at the cases both missed. One of the 40 asks about a declined withdrawal. Our instructions specifically excluded those.</p>
+<details><summary>What if you switch to a cheaper version?</summary><p>We asked a different question about the same 3,080 messages. Had the customer already waited longer than expected? We counted reported delays and excluded routine questions about timing. At a 50% threshold, Perplexity Standard 1.3 flagged 203 messages. Flash 1.3 flagged 193. Only 174 were common to both. If we took the top 203 from each model instead, 24 messages would leave the list and 24 others would join. The right comparison depends on how the app uses the answers.</p></details>
+</section>
+<section id="cost"><div class="eyebrow">Cost</div><h2>What does the next question cost?</h2>
+<blockquote>“My replacement card was due yesterday. I fly tonight and have no other way to pay.”</blockquote>
+<p>Is the card late? Which team should help? How urgent is it? If we ask separately, we send the message three times. In a single request we send it once.</p>
+<p>Providers break the text into small pieces called <strong>tokens</strong>. A token might be a word or part of one. Fewer input tokens can mean a smaller bill. We tried both ways on 24 short messages, then repeated the exercise after adding the same longer chat to each one.</p>
+<div class="panel"><div class="eyebrow">Input tokens saved by grouping three questions</div><div class="switch" id="size"><button>Short messages</button><button>Longer chats</button></div><div id="saving" aria-live="polite"></div><p class="fine">Three runs, 72 sets of answers per format. Each bar compares the input token count for one combined request with the total for three separate ones.</p></div>
+<p>Grouping questions can also change the answers. We scored urgency on a scale from 0 (general information) to 1 (routine help) to 2 (immediate attention).</p>
+<p>A customer asked about a scheduled transfer. “Can you change the reference?” Perplexity Standard rated it 1.64 out of 2 for urgency on its own and 1.22 when we asked all three questions. If our app alerts a colleague at 1.5 or above, only the separate request triggers an alert.</p>
+<p>This happened on all three attempts. It was the only one of our 48 variations where grouping changed an action for Standard. If you plan to ask three questions together, test them together.</p>
+<h3>If each check gets cheaper, will you spend less?</h3>
+<p>In 1865 William Stanley Jevons suggested that more efficient steam engines could make steam power useful in so many places that total coal use would rise. That possibility is known as <a href="https://dev.oll.libertyfund.org/titles/jevons-the-coal-question/read">Jevons paradox</a>.</p>
+<p>Imagine it costs $1 to check your entire inbox for one thing. The price falls to 10 cents for that same check. How many different things would you now look for?</p>
+<div class="panel"><label for="how">Checks across the whole inbox</label><input id="how" type="range" min="1" max="30" value="20">
+<div class="math" aria-live="polite" id="bill"></div><p class="fine">An illustration at a flat price per check. It doesn’t predict behaviour or include discounts for grouping questions.</p></div>
+<h3>One check I’d like to try</h3><p>We’ve spent a lot of time reading what customers write. I’d like to check what we send back. How often do we ask someone to repeat a step they’ve already tried?</p>
+<div class="panel"><div class="eyebrow">Try this in your own AI chat</div><p id="try">Customer — “I’ve reinstalled the app twice and I still can’t log in.”<br><br>Draft reply — “Please reinstall the app and try again.”<br><br>Does the reply ask the customer to repeat something they’ve already tried? Count an action they say they completed. Exclude steps they’ve only asked about. Answer yes or no and quote the words you used.</p><button id="copy">Copy example</button></div>
+<p>Now replace the customer’s message with “I still can’t log in. Should I reinstall the app?” Keep the draft reply. I’d expect the first case to be flagged and the second to pass.</p>
+<p>When I first heard about Jev, I was curious about the model. Now I keep thinking about the person who has to type “I’ve already done that.” That’s the exchange I’d like to save them.</p>
+</section>
+<footer><h3>Follow the evidence</h3><p>This is a personal survey. The examples are drawn from saved experiments, with proposed actions explained alongside them. They aren’t a ranking of providers.</p>
+<p>Explore <a href="https://docs.typesafe.ai/introduction">TypeSafe</a>, <a href="https://docs.perplexity.ai/docs/decisions/decisions">Perplexity</a>, <a href="https://aistudio.google.com/docs/decisions-api">Google</a> and <a href="https://openrouter.ai/docs/guides/features/decisions">OpenRouter’s Decisions API</a>. The <a href="https://openrouter.ai/models?output_modalities=decisions">model catalogue</a> includes more options.</p>
+<p>Selected and regrouped examples from <a href="https://huggingface.co/datasets/PolyAI/banking77">Banking77 by PolyAI</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, with adjusted typography. We wrote the conversations about the bank’s promise, the flight, Mina’s slides and the fictional events.</p><a href="#top">Back to the beginning</a></footer>
+</main></body></html>
