@@ -2,9 +2,9 @@
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Understanding Decision Models · Yusuf Goolamabbas</title>
 <link rel="stylesheet" href="guide.css"><script defer src="records.js"></script><script defer src="recordings.js"></script><script defer src="guide.js"></script></head>
 <body id="top">
-<header><div class="wrap row"><a class="brand" href="#top"><svg viewBox="0 0 36 32" width="36" height="32" aria-hidden="true"><path stroke="currentColor" fill="none" stroke-width="2.5" d="M6 16H14Q19 16 19 11T24 6H30M14 16Q19 16 19 21T24 26H30"/><circle cx="6" cy="16" r="5" fill="currentColor"/><circle cx="30" cy="6" r="5" fill="#a9522c"/><circle cx="30" cy="26" r="5" fill="currentColor"/></svg>Yusuf Goolamabbas</a><span class="eyebrow">Private preview</span></div></header>
-<section class="cover"><div class="wrap covergrid"><div><div class="eyebrow">A living guide · December 2026</div>
-<h1>Understanding<br>Decision Models</h1>
+<header><div class="wrap row"><a class="brand" href="#top"><svg viewBox="0 0 36 32" width="36" height="32" aria-hidden="true"><path stroke="currentColor" fill="none" stroke-width="2.5" d="M6 16H14Q19 16 19 11T24 6H30M14 16Q19 16 19 21T24 26H30"/><circle cx="6" cy="16" r="5" fill="currentColor"/><circle cx="30" cy="6" r="5" fill="#a9522c"/><circle cx="30" cy="26" r="5" fill="currentColor"/></svg>Yusuf Goolamabbas</a></div></header>
+<section class="cover" aria-labelledby="guide-title"><div class="wrap covergrid"><div><div class="eyebrow">A living guide · December 2026</div>
+<h1 id="guide-title">Understanding<br>Decision Models</h1>
 <p>A customer writes, “It still hasn’t arrived.” Could an app tell when to chase a missing bank card? What else could it learn from the same message?</p>
 <a class="start" href="#message">Open the inbox</a></div>
 <svg class="art" viewBox="0 0 470 385" aria-hidden="true">
@@ -49,7 +49,7 @@
 <dt>Question <code>instructions</code></dt><dd>Had the promised delivery date already passed when the customer wrote?</dd>
 <dt>What counts <code>criteria</code></dt><dd>Count a reply after the promised day. A message on the day itself is too early. For this example we also decided to leave out messages with missing dates.</dd></dl>
 <p>With <code>noul</code> you can leave the criteria out. If the difference between “on Friday” and “after Friday” affects what your team does, I’d spell it out.</p>
-<details><summary>See the full Jev request and response for <span id="jsonDay">Friday</span></summary><p>JSON is a way to send named pieces of information. Look for <code>concern</code> and <code>deadline</code> under <code>questions</code>. Those names return under <code>answers</code>. The two numbers are independent estimates and don’t have to add up to one.</p><div class="exchange" id="jevBox"><p class="context"><b>Customer on Thursday</b> · “It still hasn’t arrived.”</p><div class="set"><span>Promised delivery</span><div class="switch" id="jsonDays" role="group" aria-label="Promised delivery for the Jev request and response"><button>Wednesday</button><button>Friday</button></div></div><p id="jevRead" class="context" aria-live="polite"></p><div id="jev"></div></div></details>
+<details><summary>See the full Jev request and response for <span id="jsonDay">Friday</span></summary><p>JSON is a way to send named pieces of information. Look for <code>concern</code> and <code>deadline</code> under <code>questions</code>. Those names return under <code>answers</code>. Each number answers a different question. They don’t have to add up to one.</p><div class="exchange" id="jevBox"><p class="context"><b>Customer on Thursday</b> · “It still hasn’t arrived.”</p><div class="set"><span>Promised delivery</span><div class="switch" id="jsonDays" role="group" aria-label="Promised delivery for the Jev request and response"><button>Wednesday</button><button>Friday</button></div></div><p id="jevRead" class="context" aria-live="polite"></p><div id="jev"></div></div></details>
 <h3>What type of answer does your app need?</h3>
 <blockquote>“My replacement card was due yesterday. I fly tonight and have no other way to pay.”</blockquote>
 <p>I’d want three things from this message. Is there a delay? Who should help? And how soon? We sent this example once to Perplexity Decider Flash 1.3 with three questions.</p>
@@ -150,7 +150,7 @@
 <p>Look at “Why isn't a recent refund on my statement?” With the original criteria its estimate is 57.98%. Raise the threshold to 70%. The refund leaves the list. Keep 70% and select “Question alone”. The refund comes back because the estimate is now 80.09%.</p>
 <div class="panel lab"><div class="eyebrow">3,080 messages · Three shown below</div>
 <h3>Has this customer already experienced a longer wait than they expected?</h3>
-<div class="switch" id="criteria"><button>Question alone</button><button>Original criteria</button><button>Revised criteria</button></div>
+<div class="switch" id="criteria" role="group" aria-label="Guidance for the inbox"><button>Question alone</button><button>Original criteria</button><button>Revised criteria</button></div>
 <p id="criteriaText"></p>
 <div class="row"><label for="cut">Threshold for review</label><b id="pct"></b></div><input type="range" id="cut" min="0" max="100" value="50">
 <div id="queue" aria-live="polite"></div>
@@ -165,7 +165,9 @@
 <div class="panel screening">
 <div class="switch" id="slides" role="group" aria-label="Registration instructions on the slide"><button>With registration line</button><button>Without it</button></div>
 <div class="screenGrid"><div>
-<video id="film" src="01.mp4" poster="01.png" controls playsinline preload="metadata" aria-label="Invitation to a conversation about independent publishing"></video>
+<video id="film" src="01.mp4" poster="01.png" controls playsinline preload="metadata" aria-label="Invitation to a conversation about independent publishing">
+<track kind="captions" src="invitation.en.vtt" srclang="en" label="English" default>
+</video>
 <button class="minor" id="replay">Play from the start</button></div>
 <div><strong>Did the host say how to register?</strong>
 <div class="answers" id="speech" aria-live="polite"></div>
@@ -238,7 +240,7 @@
 <blockquote>“My replacement card was due yesterday. I fly tonight and have no other way to pay.”</blockquote>
 <p>Is the card late? Which team should help? How urgent is it? If we ask separately, we send the message three times. In a single request we send it once.</p>
 <p>Providers break the text into small pieces called <strong>tokens</strong>. A token might be a word or part of one. Fewer input tokens can mean a smaller bill. We tried both ways on 24 short messages, then repeated the exercise after adding the same longer chat to each one.</p>
-<div class="panel"><div class="eyebrow">Input tokens saved by grouping three questions</div><div class="switch" id="size"><button>Short messages</button><button>Longer chats</button></div><div id="saving" aria-live="polite"></div><p class="fine">Three runs, 72 sets of answers per format. Each bar compares the input token count for one combined request with the total for three separate ones.</p></div>
+<div class="panel"><div class="eyebrow">Input tokens saved by grouping three questions</div><div class="switch" id="size" role="group" aria-label="Length of the conversation"><button>Short messages</button><button>Longer chats</button></div><div id="saving" aria-live="polite"></div><p class="fine">Three runs, 72 sets of answers per format. Each bar compares the input token count for one combined request with the total for three separate ones.</p></div>
 <p>Grouping questions can also change the answers. We scored urgency on a scale from 0 (general information) to 1 (routine help) to 2 (immediate attention).</p>
 <p>A customer asked about a scheduled transfer. “Can you change the reference?” Perplexity Standard rated it 1.64 out of 2 for urgency on its own and 1.22 when we asked all three questions. If our app alerts a colleague at 1.5 or above, only the separate request triggers an alert.</p>
 <p>This happened on all three attempts. It was the only one of our 48 variations where grouping changed an action for Standard. If you plan to ask three questions together, test them together.</p>
@@ -252,7 +254,9 @@
 <p>Now replace the customer’s message with “I still can’t log in. Should I reinstall the app?” Keep the draft reply. I’d expect the first case to be flagged and the second to pass.</p>
 <p>When I first heard about Jev, I was curious about the model. Now I keep thinking about the person who has to type “I’ve already done that.” That’s the exchange I’d like to save them.</p>
 </section>
-<footer><h3>Follow the evidence</h3><p>This is a personal survey. The examples are drawn from saved experiments, with proposed actions explained alongside them. They aren’t a ranking of providers.</p>
+<footer>
+<aside aria-label="Funding and last review"><p>I pay for my own usage and receive no payment from these providers. Including a provider here doesn’t imply that I endorse it or that it endorses this guide. This guide reflects the experiments I conducted and the capabilities and pricing I could verify in December 2026. Things change, and I revisit them from time to time.</p></aside>
+<h2>Follow the evidence</h2><p>This is a personal survey. The examples are drawn from saved experiments, with proposed actions explained alongside them. They aren’t a ranking of providers.</p>
 <p>Explore <a href="https://docs.typesafe.ai/introduction">TypeSafe</a>, <a href="https://docs.perplexity.ai/docs/decisions/decisions">Perplexity</a>, <a href="https://aistudio.google.com/docs/decisions-api">Google</a> and <a href="https://openrouter.ai/docs/guides/features/decisions">OpenRouter’s Decisions API</a>. The <a href="https://openrouter.ai/models?output_modalities=decisions">model catalogue</a> includes more options.</p>
 <p>Selected and regrouped examples from <a href="https://huggingface.co/datasets/PolyAI/banking77">Banking77 by PolyAI</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, with adjusted typography. We wrote the conversations about the bank’s promise, the flight, Mina’s slides and the fictional events.</p><a href="#top">Back to the beginning</a></footer>
 </main></body></html>

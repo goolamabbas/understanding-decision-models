@@ -1,16 +1,36 @@
 # Understanding Decision Models
 
-A practical survey of decision models. Start with a bank customer waiting for a card. Change the promised delivery day, inspect the request and response, then explore how the criteria and the app’s rules change which messages get reviewed.
+[Read the Living Guide](https://goolamabbas.github.io/understanding-decision-models/)
+
+A customer writes, “It still hasn’t arrived.” Change the promised delivery day and see which answer you can check against a calendar and which one you’d have to ask the customer about.
+
+Explore how a support team decides which messages to review, what a listener might miss when a recording becomes a podcast, and how an app can find the words behind a reminder. You can inspect the recorded requests and responses as you go.
+
+The examples replay saved results. You don’t need an account or API key. Prices and model responses reflect the experiments at the time they were run.
 
 ## Run locally
 
-From this directory, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` and open [the guide](http://127.0.0.1:8000/). Stop the server with Control-C.
+From the repository directory, run the following command with Python 3.
 
-The static site is in `docs/`. It needs no build step, accounts or model keys. The controls replay saved answers. The dates and prices describe the experiments when they were run.
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
 
-- `index.html` contains the text, examples, credits and source links.
+Open [the local guide](http://127.0.0.1:8000/). Stop the server with Control-C.
+
+## How the guide works
+
+The static site lives in `docs/` and needs no build step.
+
+- `index.html` contains the text, examples, illustrations, credits and source links.
 - `guide.js` and `guide.css` control the interactions and presentation.
 - `records.js` and `recordings.js` contain recorded data. Check changes against the underlying calls.
-- `00` and `01` are the two video and poster pairs. Only the second slide includes registration instructions.
+- `00` and `01` are the video and poster pairs. Only `01` shows registration instructions. Both clips share the same speech and English captions in `invitation.en.vtt`.
 
-Keep asset paths relative. Check the site at phone and desktop widths, including playback, selection changes and the evidence displayed alongside each result.
+Keep asset paths relative. Check playback, captions, selection changes and the evidence displayed alongside each result at phone and desktop widths.
+
+## Licence and credits
+
+The [MIT licence](LICENSE) covers the software that runs the guide, including the HTML structure, CSS and JavaScript logic. It excludes the editorial content, illustrations, recorded data, captions and media, including material embedded in code.
+
+The guide selects and regroups examples from [Banking77 by PolyAI](https://huggingface.co/datasets/PolyAI/banking77) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with typography adjusted. The invitation recordings use speech generated with Fish Audio Drama 3.
