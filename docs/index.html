@@ -345,6 +345,7 @@
 <details><summary>Inspect this request and both attempts</summary><pre tabindex="0" id="billRaw"></pre></details>
 <details><summary>Compare the two sets of sources</summary><p>These are the first calls for each setting. The links open current pages. The answers use the evidence returned in December 2026.</p><div id="billSources"></div></details></div>
 <p>Parallel went from yes to unresolved, repeated unresolved, then went back to yes when we removed the second question. We saw that sequence both inside the assistant and through a direct API call.</p>
+<p>We left the card detail out of all four requests. That omission alone can’t explain why Parallel changed its answer.</p>
 <p>Parallel had already found a reference to the card. Adding the second question brought in a second mention in the pricing table, along with <a href="https://docs.parallel.ai/resources/faqs">the FAQ explaining that the limit sends an alert</a>. It won’t stop requests. Both the questions and the visible evidence changed.</p>
 </section>
 <section id="fixed">
@@ -388,6 +389,14 @@
 <p>I can ask my assistant to use a tool through MCP, a way to connect it to an outside service, or a developer can call the provider’s web API directly. Would we get the same answers?</p>
 <div class="panel"><small>Exa · New ebook loan overseas</small><div id="routeTable"></div><p>Each route disagreed with itself on the converted-card search. If we’d stopped after just one comparison, we might have blamed the connection.</p></div>
 <details><summary>Compare all 12 matched requests</summary><p>We alternated which route went first. Some requests asked two questions, giving us 16 pairs of answers. The routes chose the same label 14 times. Each route agreed with its own repeats in seven of eight comparisons. Only one pair across routes had an identical complete answer, including probabilities and confidence.</p><div id="pairTable"></div><p>Six of the 12 request pairs returned identical complete result or citation arrays. Matching visible results tells us nothing conclusive about hidden context. These few calls can’t establish that either route is more reliable.</p></details>
+<h3 id="beforeActing">What would I check before acting?</h3>
+<p>Suppose my assistant tells me I can borrow an ebook. I’d ask three questions.</p>
+<ul>
+<li><strong>What did I leave out?</strong> I told it I had a Visitor Card. Did I mention I’d already left New York? That detail could matter as much as the <a href="#account">payment card I forgot to mention</a>.</li>
+<li><strong>What if I ask about the loan on its own?</strong> Getting a card and using it overseas are different questions. In the <a href="#fixed">spending limit example</a>, adding a second question changed the first answer even with the same passages.</li>
+<li><strong>Which words support the answer?</strong> “During your visit” doesn’t settle what happens afterwards. I’d ask a librarian before promising someone they could borrow the book.</li>
+</ul>
+<p>For a closer look at how an assistant finds those pages in the first place, see <a href="https://goolamabbas.github.io/separate-intelligence-and-search/">Separate Intelligence and Search</a>.</p>
 </section><p><a href="#study6">Try the Chapter 6 review question →</a></p><div class="turn"><a href="#chapter5">← Asking two questions together</a><a href="#chapter7">What would I use? →</a></div>
 </main>
 </article>
