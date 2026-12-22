@@ -22,7 +22,6 @@ group('formats',2,i=>{el('review').innerHTML=['G','H'].map((m,k)=>{let {found,ex
 group('size',0,i=>{el('saving').innerHTML=(i?[[111096,47112],[62208,28320],[65322,33534]]:[[75024,35088],[24840,15864],[27522,20934]]).map(([a,b],k)=>bar(['Jev 1.14 and 1.16','Perplexity Standard and Flash 1.3','Gemini Decision 2'][k],Math.round(100*(1-b/a)))).join('')})
 function bill(){let n=+el('how').value;write('bill',n+' × $0.10 = $'+(n/10).toFixed(2)+' · '+(n===10?'Same as before':n>10?'More than $1':'Less than $1'))}el('how').oninput=bill;bill()
 el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('try').innerText);write('copy','Copied')}catch{window.getSelection().selectAllChildren(el('try'));write('copy','Selected for copying')}}
-let links=[...document.querySelectorAll('nav a')];function active(){let current=links.filter(a=>el(a.hash.slice(1)).getBoundingClientRect().top<150).pop();links.forEach(a=>a.classList.toggle('on',a===current));if(current){let p=current.parentNode;p.scrollLeft=current.offsetLeft-p.offsetLeft-15}}addEventListener('scroll',active);active()
 
 const policyTitles=['Original criteria','Use the bank’s promise','Require the customer’s own words']
 const policyNotes=['Jev treats the wait as within expectations. Gemini says there isn’t enough information.','Jev and Gemini choose “within expectations”. It’s Thursday and the bank promised Friday.','Jev and Gemini choose “insufficient information”. Asking about tracking tells us nothing about when the customer expected the money.']
@@ -45,7 +44,7 @@ el('policyModel').onchange=el('policyRun').onchange=refreshPolicy
 showPolicy(0)
 el('definitions').innerHTML='<p><b>Instructions</b> · '+policyData.q.instructions+'</p>'+Object.entries(policyData.q.criteria).map(([k,v])=>'<p><code>'+k+'</code> '+v+'</p>').join('')
 el('allPolicies').innerHTML=policyTitles.map((title,i)=>'<div><small>'+title+'</small>'+(i?'<p>'+policyData.policies[i-1]+'</p>':'')+policyRows(i,4)+'</div>').join('')
-document.querySelector('a[href="#inboxTest"]').addEventListener('click',()=>{el('inboxTest').open=true})
+document.querySelectorAll('a[href="#inboxTest"]').forEach(a=>a.addEventListener('click',()=>{el('inboxTest').open=true}))
 function refreshPolicy(){
  const m=el('policyModel').selectedIndex,r=el('policyRun').selectedIndex
  const [req,replies]=recordings.pol[policyIndex][m],res=replies[r],ans=res.answers.q
