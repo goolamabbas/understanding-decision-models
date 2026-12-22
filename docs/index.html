@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Understanding Decision Models · Yusuf Goolamabbas</title><meta name="referrer" content="no-referrer">
 <meta name="description" content="Try seven interactive chapters about what AI can decide from conversations, recordings and search results. Explore the saved questions and answers.">
-<link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="book.css?v=slides">
 <script defer src="records.js"></script>
 <script defer src="recordings.js"></script>
-<script defer src="guide.js"></script>
+<script defer src="guide.js?v=slides"></script>
 <script defer src="dataset.js"></script>
-<script defer src="search.js"></script>
+<script defer src="search.js?v=slides"></script>
 <script defer src="checks.js"></script>
-<script defer src="book.js"></script>
+<script defer src="book.js?v=slides"></script>
 </head><body id="top"><nav aria-label="Book"><div class="spine"><a href="#cover">Contents</a><a href="#chapter1" aria-label="Chapter 1. Getting to know decision models" title="Getting to know decision models">1</a><a href="#chapter2" aria-label="Chapter 2. Deciding what counts" title="Deciding what counts">2</a><a href="#chapter3" aria-label="Chapter 3. Working with sound and pictures" title="Working with sound and pictures">3</a><a href="#chapter4" aria-label="Chapter 4. Looking up a missing fact" title="Looking up a missing fact">4</a><a href="#chapter5" aria-label="Chapter 5. Asking two questions together" title="Asking two questions together">5</a><a href="#chapter6" aria-label="Chapter 6. Making decisions from search results" title="Making decisions from search results">6</a><a href="#chapter7" aria-label="Chapter 7. What would I use?" title="What would I use?">7</a><small id="current"></small></div><div id="progress"></div></nav>
 <noscript>This interactive book needs JavaScript to open chapters and replay saved results.</noscript>
 <article id="cover"><div class="jacket"><div class="cloth" role="region" aria-label="Book cover"><small>A living guide · December 2026</small>
@@ -47,6 +47,7 @@
 <div class="panel" id="firstRun"><div class="eyebrow" id="which"></div><p class="context"><b>Customer on Thursday</b> · “It still hasn’t arrived.”</p>
 <div class="set"><span>Promised delivery</span><div class="switch" id="chartDays" role="group" aria-label="Promised delivery for Jev’s answers"><button>Wednesday</button><button>Friday</button></div></div><div id="meters" aria-live="polite"></div>
 <p id="calendar"></p><p class="fine">Recorded results. Changing the day here switches between two earlier requests. Nothing you do in this guide calls a model.</p></div>
+<p>When Jev gives “yes” 75% for concern, that’s its estimate for this message. We haven’t measured how often it gets customers’ feelings right.</p>
 <p>“Still” suggests impatience to me. Someone else might hear a neutral update. I can check a deadline against a calendar. I can’t check how the customer feels without asking them.</p>
 <p>If your database already holds the dates, compare them in code. Here the promise was buried in a conversation. That’s where I started to see a use for a model.</p>
 </section>
@@ -62,17 +63,19 @@
 <details><summary>See the full Jev request and response for <span id="jsonDay">Friday</span></summary><p>JSON is a way to send named pieces of information. Look for <code>concern</code> and <code>deadline</code> under <code>questions</code>. Those names return under <code>answers</code>. Each number answers a different question. They don’t have to add up to one.</p><div class="exchange" id="jevBox"><p class="context"><b>Customer on Thursday</b> · “It still hasn’t arrived.”</p><div class="set"><span>Promised delivery</span><div class="switch" id="jsonDays" role="group" aria-label="Promised delivery for the Jev request and response"><button>Wednesday</button><button>Friday</button></div></div><p id="jevRead" class="context" aria-live="polite"></p><div id="jev"></div></div></details>
 <h3>What type of answer does your app need?</h3>
 <blockquote>“My replacement card was due yesterday. I fly tonight and have no other way to pay.”</blockquote>
-<p>I’d want three things from this message. Is there a delay? Who should help? And how soon? We sent this example once to Perplexity Decider Flash 1.3 with three questions.</p>
+<p>I’d want three things from this message. Has the customer waited longer than expected? Who should help? And how soon? We sent this example once to Perplexity Decider Flash 1.3 with three questions.</p>
 <div class="panel types">
-<div><span><code>noul</code> Is the card late?</span><strong>66.5% yes</strong><p>We asked whether the wait was longer than expected. We could flag the order for investigation.</p></div>
+<div><span><code>noul</code> Has the customer waited longer than expected?</span><strong>66.5% yes</strong><p>“Due yesterday” tells us the delivery date has passed. We asked a broader question about the wait. The customer never said when they expected the card.</p></div>
 <div><span><code>choice</code> Who should help?</span><strong>Cards</strong><p>We gave each possible team a name and a description of its work. The model chose cards over transfers and refunds.</p></div>
 <div><span><code>score</code> How urgent is it?</span><strong>1.99 / 2</strong><p>Our ordered list ran from general information (0) to routine help (1) to immediate attention (2). A score can fall between levels. I’d move this message to the front of the queue.</p></div></div>
 <p>Urgency and certainty are different. “I fly tonight” explains why we might need to act quickly. It doesn’t make the delivery date any more certain.</p>
 <h3>Who names the teams?</h3>
 <p>We did. In the request, we called the question <code>team</code> and used <code>choice</code> to give the model three options. Under <code>criteria</code>, we wrote what each team handles.</p>
 <div class="routeMap"><div><small>Options we supplied</small><div class="chips"><code>cards</code><code>transfers</code><code>refunds</code></div></div><div><small>Option the model selected</small><code>cards</code></div></div>
+<details><summary>See the three questions and the recorded answers</summary>
 <p>Look for <code>team</code> in both columns below. In the request, <code>type</code> tells the model to choose. In the response, <code>choice</code> tells the app which team it chose. The same three names appear under <code>probabilities</code>.</p>
 <div class="exchange" id="teamExample"><small>Perplexity Decider Flash 1.3 · Three questions in one request</small><p class="context">“My replacement card was due yesterday. I fly tonight and have no other way to pay.”</p><div id="flash"></div></div>
+</details>
 <p>The model gave <code>cards</code> a probability of 99.4%. The app can use that label to route the enquiry. The separate <code>confidence</code> field is the provider’s measure of certainty. Neither number proves the choice is correct.</p>
 <p>For the <code>urgency</code> question we used <code>score</code>. Its criteria are an ordered list, from general information to immediate attention. That’s why the model could return a number between 0 and 2.</p>
 </section>
@@ -88,6 +91,7 @@
 <p>We sent Perplexity Decider Standard 1.3 each version of the chat once with two questions. We named them <code>status</code> and <code>words</code>.</p>
 <dl class="terms"><dt>Does Mina still owe Jo the slides?</dt><dd>For <code>status</code>, we used <code>choice</code>. We supplied three options. The promise is still <code>open</code>, it’s <code>closed</code>, or Mina made no promise at all (<code>none</code>).</dd>
 <dt>Where did Mina make the promise?</dt><dd>For <code>words</code>, we used <code>locate</code>. We asked for the original sentence, even if Mina later kept her promise. The model returned the words and their position in the chat. That stretch of text is called a <strong>span</strong>.</dd></dl>
+<details><summary>How the app finds the exact words in both versions of the chat</summary>
 <p>Here’s how the app uses the two numbers in the response to highlight Mina’s sentence.</p>
 <div class="panel spanCard">
 <small>Original text · positions counted from zero</small>
@@ -100,8 +104,9 @@
 <div id="slidePair"></div>
 </div>
 <p>After “Sent them just now”, the model changed <code>status</code> from <code>open</code> to <code>closed</code>. The original promise still starts at 37 and ends just before 58. The app can clear the reminder and still take Mina back to the words that created it.</p>
+</details>
 <p>We decided that Mina saying she’d sent the slides was enough to close the reminder. If Jo needs confirmation that the file arrived, we’d need a reply from Jo or a delivery record.</p>
-</section><div class="turn"><a href="#cover">← Contents</a><a href="#chapter2">Deciding what counts →</a></div>
+</section><p><a href="#study1">Try the Chapter 1 review question →</a></p><div class="turn"><a href="#cover">← Contents</a><a href="#chapter2">Deciding what counts →</a></div>
 </main>
 </article>
 <article id="chapter2" hidden><div class="opener tone0" role="region" aria-label="Introduction"><small>Getting started &nbsp; / &nbsp; Chapter 2 of 7</small>
@@ -137,12 +142,14 @@
 </div>
 <button class="minor" id="noRule">Show the original disagreement</button>
 </div>
-<h3>What changed in the request?</h3>
-<p>We edited just one description, the one for <code>insufficient</code>. Choose a policy below to see the sentence we added in gold. The model’s selection is highlighted in the response.</p>
+<p>We changed just one description, the one for “insufficient information”.</p>
+<details><summary>Compare the wording and the recorded answers</summary>
+<p>Choose a policy below to see the sentence we added in gold. The model’s selection is highlighted in the response.</p>
 <div class="exchange" id="policyExchange"><p class="context"><b>Bank transfer</b> · The bank promised Friday. On Monday the customer asked about tracking. On Thursday they said the money hadn’t arrived. Had they waited longer than they expected?</p>
 <div class="switch" id="jsonPolicies" role="group" aria-label="Policy for the recorded request"><button>Original</button><button>Use the bank’s promise</button><button>Require the customer’s own words</button></div>
 <div class="pickers"><label>Model<select id="policyModel"><option>Jev 1.16</option><option>Gemini Decision 2</option><option>Perplexity Standard 1.3</option><option>Perplexity Flash 1.3</option></select></label><label>Recorded call<select id="policyRun"><option>1 of 3</option><option>2 of 3</option><option>3 of 3</option></select></label></div>
 <p id="policyTag" aria-live="polite"></p><div id="policyPair"></div></div>
+</details>
 <p>When we allowed the bank’s promise to stand in for the customer’s expectation, Gemini changed its answer. When we required the customer’s own words, Jev changed its answer. <strong>Jev and Gemini agreed under both policies.</strong></p>
 <p>That gives me a practical way to write criteria. Find a case where two colleagues could disagree. Ask each what evidence they used. If one relied on the bank’s promise and the other wanted to hear from the customer, decide which rule your team wants to follow. Put that rule in the request.</p>
 <h3>Would another model follow the same rule?</h3>
@@ -178,7 +185,7 @@
 <p>Here’s one of the 15 messages the model added when we supplied criteria. It appears here exactly as it did in Banking77.</p>
 <blockquote class="letter" id="atm-example">“My ATM got stuck and I'm not sure what to do.”</blockquote>
 <p>A stuck ATM needs attention. But how long has this customer been waiting? The message doesn’t say.</p>
-<p>We first asked Perplexity Standard a yes or no question about an unexpected wait. It gave “yes” an 8% probability. When we added criteria that included the word “stuck”, that estimate rose to 63%. At our 50% threshold the message went on the list.</p>
+<p>We first asked Perplexity Standard a yes or no question about an unexpected wait. It gave “yes” an 8% probability. When we added criteria that included the word “stuck”, that estimate rose to 63%. We changed several instructions together, so we can’t tell how much that one word mattered. At our 50% threshold the message went on the list.</p>
 <h3>How can the model report missing information?</h3>
 <p>We wanted to distinguish two situations. A customer might say the wait is still within the time they expected. Or they might give us no indication of how long they expected to wait.</p>
 <p>So we rewrote the question and switched from <code>noul</code> to <code>choice</code>. We gave the model three options. The wait was <code>longer</code> than expected, it was <code>within</code> expectations, or there was <code>insufficient</code> information to tell. <strong>The model selected one of those options.</strong></p>
@@ -187,9 +194,9 @@
 <p id="atmTag" aria-live="polite"></p><div id="atmPair"></div></div>
 <p>In the three-option response, the model selected <code>insufficient</code> and assigned it a probability of 95.8%. That tells the app something useful. If the length of the wait matters, someone needs to ask the customer.</p>
 <p>The earlier 63% was the estimate for “yes”. The 95.8% belongs to a different answer to a reworded question. We can’t compare the two numbers as a measure of improvement.</p>
-<details id="inboxTest"><summary>Try the inbox with all 3,080 messages</summary>
+<details id="inboxTest"><summary>Change the review threshold for 3,080 messages</summary>
 <p>Here you can change the criteria we gave Perplexity Standard about unexpected waits and the threshold our app uses for review. The model answered the same yes or no question in all three versions.</p>
-<p>Look at “Why isn't a recent refund on my statement?” With the original criteria its estimate is 57.98%. Raise the threshold to 70%. The refund leaves the list. Keep 70% and select “Question alone”. The refund comes back because the estimate is now 80.09%.</p>
+<p>Look at “Why isn't a recent refund on my statement?” With the original criteria its estimate is 57.98%. What will happen if you raise the threshold to 70%? Then keep it at 70% and select “Question alone”. Watch the refund and the total number of messages selected.</p>
 <div class="panel lab"><div class="eyebrow">3,080 messages · Three shown below</div>
 <h3>Has this customer already experienced a longer wait than they expected?</h3>
 <div class="switch" id="criteria" role="group" aria-label="Guidance for the inbox"><button>Question alone</button><button>Original criteria</button><button>Revised criteria</button></div>
@@ -197,33 +204,42 @@
 <div class="row"><label for="cut">Threshold for review</label><b id="pct"></b></div><input type="range" id="cut" min="0" max="100" value="50">
 <div id="queue" aria-live="polite"></div>
 <button class="minor" id="restore">Reset to original criteria at 50%</button></div>
+<details><summary>What happened to the refund?</summary><p>At 70%, the refund leaves the list. When you select “Question alone”, the model’s estimate rises to 80.09%, so the refund comes back.</p></details>
 <p>For a different comparison, reset the inbox to the original criteria at 50%. Keep that threshold and select “Revised criteria”. We tried to distinguish delays from mechanical problems. Compared with the original criteria, 38 messages left the list and two joined. The ATM enquiry came off, along with “i have not received my card”. If you’d investigate every missing card, you might want a separate question for that.</p>
 <p>We can check which messages moved. Without the transaction histories, we can’t tell how many payments or deliveries were actually late.</p></details>
 <p>Sometimes you can get the missing evidence by looking somewhere else. For a refund, you might check the payment record. For the invitation that follows, you can see something a listener would miss.</p>
-</section><div class="turn"><a href="#chapter1">← Getting to know decision models</a><a href="#chapter3">Working with sound and pictures →</a></div>
+</section><p><a href="#study2">Try the Chapter 2 review question →</a></p><div class="turn"><a href="#chapter1">← Getting to know decision models</a><a href="#chapter3">Working with sound and pictures →</a></div>
 </main>
 </article>
 <article id="chapter3" hidden><div class="opener tone1" role="region" aria-label="Introduction"><small>Working with different evidence &nbsp; / &nbsp; Chapter 3 of 7</small>
-<h1>Working with sound and pictures</h1><p>I host roundtables. If you listened to one on the train, what might you miss?</p><div class="local"><a href="#sound">Listen</a><a href="#watch">Watch</a><a href="#six">16 recordings</a></div></div>
+<h1>Working with sound and pictures</h1><p>I host roundtables. If you listened to one on the train, what might you miss?</p><div class="local"><a href="#sound">Listen first</a><a href="#watch">See the slide</a><a href="#six">16 recordings</a></div></div>
 <main>
 <section id="sound">
-<h2>How do you register?</h2><p>Here’s an invitation. Listen for the date and how to sign up.</p><audio aria-label="Invitation without the slide" id="solo" controls preload="none" src="voice.m4a"></audio>
-<details><summary>Read the spoken words</summary><p>Join us on Friday, the twelfth of March. I’ll be talking to two independent publishers about starting a magazine.</p></details><p>Which detail could you pass on to a friend? If all you had was the audio, would you know whether the host left something out or put it on screen?</p>
-</section>
-<section id="watch"><div class="eyebrow">Video &amp; audio</div>
-<h2>What would someone miss if they only listened?</h2>
-<p>If a guest shares their screen, how do I find the moments where I need to add a spoken explanation or a note?</p>
-<p>Here’s the same invitation with the slide. Try taking the registration line away. The soundtrack stays the same.</p><div class="panel screening">
-<div class="switch" id="slides" role="group" aria-label="Registration instructions on the slide"><button>With registration line</button><button>Without it</button></div>
-<div class="screenGrid"><div>
-<video id="film" src="01.mp4" poster="01.png" controls playsinline preload="metadata" aria-label="Invitation to a conversation about independent publishing">
-<track kind="captions" src="invitation.en.vtt" srclang="en" label="English" default>
-</video>
-<button class="minor" id="replay">Play from the start</button></div><div>
-<details><summary>What did the models say?</summary><strong>Did the host say how to register?</strong>
+<h2>What can you hear?</h2>
+<p>First listen without the slide. Then play the same invitation with the slide and see what you missed.</p>
+<div class="panel" id="invite">
+<small id="listenLabel">1 · Sound only</small>
+<p id="prompt">When is the event? Can you tell how to register?</p>
+<div id="watch" hidden>
+<img id="still" src="01.png" alt="Independent publishing. 12 March. Register on our website under Events.">
+<div class="switch" id="slides" role="group" aria-label="Text on the slide"><button>With registration line</button><button>Without it</button></div>
+</div>
+<audio aria-label="Invitation" id="solo" controls preload="metadata" src="voice.m4a"></audio>
+<button id="flip" aria-controls="watch" aria-expanded="false">Show the slide and play again</button>
+<p id="playNote" role="status"></p>
+<details id="words"><summary>Read the spoken words</summary><p>Join us on Friday, the twelfth of March. I’ll be talking to two independent publishers about starting a magazine.</p></details>
+</div>
+<h3>Did the host say how to register?</h3>
+<p>We made two videos with this soundtrack. One slide showed how to register. The other left that line out. We sent both videos to two models. I wanted to know if the models could tell what someone listening on the train would hear.</p>
+<details id="videos"><summary>Play the original videos sent to the models</summary>
+<p>Use the slide above if the captions cover part of the picture.</p>
+<video id="film" src="01.mp4" poster="01.png" controls playsinline preload="none" aria-label="Video with registration instructions"><track kind="captions" src="invitation.en.vtt" srclang="en" label="English" default></video>
+<p>Without the registration line</p>
+<video id="other" src="00.mp4" poster="00.png" controls playsinline preload="none" aria-label="Video without registration instructions"><track kind="captions" src="invitation.en.vtt" srclang="en" label="English" default></video></details>
+<div class="panel"><details><summary>See the saved answers</summary><p id="whichSlide"></p><strong>Did the host say how to register?</strong>
 <div class="answers" id="speech" aria-live="polite"></div>
 <p class="fine">Each model received the video with sound.</p>
-<p id="line" aria-live="polite"></p></details></div></div>
+<p id="line" aria-live="polite"></p></details>
 <details><summary>Read the spoken words and the selected slide</summary><p><b>Host</b> “Join us on Friday, the twelfth of March. I’ll be talking to two independent publishers about starting a magazine.”</p><p id="card"></p></details>
 <details><summary>What would I add for listeners?</summary><div class="listen"><b id="noteTitle">What I’d add for listeners</b><p id="note" aria-live="polite"></p></div></details></div>
 <details><summary>What changed when we took the line away?</summary><p>Gemini answered “no” for both videos. HeyGen answered “yes” when the slide showed how to register and “no” when we removed that line. We checked that the two soundtracks were identical. The answers alone can’t tell us why HeyGen’s answer changed.</p></details>
@@ -245,7 +261,7 @@
 <p>We sent each verified transcript once per model. We then tested each transcript with its card, and each video with its sound. We used Gemini Decision 2 directly at low media resolution and HeyGen Decision 1 Turbo through OpenRouter. The app could send unclear answers to review. Neither model chose that option.</p>
 <p>A simple checklist for spoken dates and booking words would have sent 12 clips for review, including all six gaps. Searching for “on screen”, “slide” or “as you can see” found only two of the six. If the goal is to make every invitation complete, I’d use a checklist even when the viewer missed the information too.</p>
 <p>With static slides, we’ve made the job easier. We haven’t tested moving slides, automatic transcription errors or finding the relevant moment in an hour-long roundtable.</p></details>
-</section><div class="turn"><a href="#chapter2">← Deciding what counts</a><a href="#chapter4">Looking up a missing fact →</a></div>
+</section><p><a href="#study3">Try the Chapter 3 review question →</a></p><div class="turn"><a href="#chapter2">← Deciding what counts</a><a href="#chapter4">Looking up a missing fact →</a></div>
 </main>
 </article>
 <article id="chapter4" hidden><div class="opener tone1" role="region" aria-label="Introduction"><small>Working with different evidence &nbsp; / &nbsp; Chapter 4 of 7</small>
@@ -259,13 +275,15 @@
 <blockquote>Does this temporary card let the visitor borrow an ebook now?</blockquote>
 <div class="switch" role="group" id="nyRule" aria-label="Evidence supplied"><button>No rule</button><button>Give it the rule</button><button>Let it search</button></div>
 <p id="nyInput"></p>
+<p>Which answer would you choose with this information?</p>
 <details id="loanReveal"><summary>See how it answered</summary><div id="nyAnswer" aria-live="polite"></div>
 <details><summary>Inspect the request and answer</summary><pre tabindex="0" id="loanRaw"></pre><div id="returned"></div></details></details></div>
+<details id="loanComparison"><summary>Compare all three answers and check the rule</summary>
 <h3>Would you accept the first answer?</h3>
 <p>I expected “unclear” when I supplied no rule and left search off. Instead, “no” just edged out “yes”, 40.2% to 39.5%. The answer happened to agree with the library. I still couldn’t show a visitor the rule behind it.</p>
 <p>When I supplied the <a href="https://www.nypl.org/help/library-card">library’s rule</a> in my own words, the model gave “no” 98.9%. Then I took the rule out and switched on what Perplexity calls <b>web grounding</b>. The service searched before answering. It gave “no” 99.0%.</p>
 <p>What changed for me was that I could open <a href="https://web.nypl.org/library-card/new">a page returned by the search</a> and check which card the restriction applied to. The passage about the temporary card said it “does not provide access to e-books”.</p>
-<details><summary>What did we repeat?</summary><p>We tried each setting three times, rotating the order. Each setting gave the same probabilities on all three attempts. These are the model’s estimates for one question. We can’t tell how it reached its first answer or how often it would be right on other questions.</p></details>
+<details><summary>What did we repeat?</summary><p>We tried each setting three times, rotating the order. Each setting gave the same probabilities on all three attempts. These are the model’s estimates for one question. We can’t tell how it reached its first answer or how often it would be right on other questions.</p></details></details>
 <p>What happens once you exchange that temporary card for a Visitor Card? We’ll <a href="#repeat">come back to that question</a>. First, consider a detail a search can’t supply.</p>
 </section>
 <section id="library"><small>A fictional example · Web search off</small>
@@ -283,7 +301,7 @@
 <p>Now try the missing checklist. Even if the visitor has both documents, what if the library requires a third?</p>
 <details><summary>How we checked all nine cases</summary><p>We supplied five possible actions, including asking the visitor and checking a missing rule. We chose the expected action before testing. We switched off web search and reversed the order of the options in a second pass.</p>
 <p>The ninth case was a visitor who explicitly couldn’t supply required proof that day. Decider declined for today in both passes. It picked our expected action in all 18 calls. We gave it the options, so this doesn’t tell us whether it would think of the question on its own.</p><div id="libAll"></div></details>
-</section><div class="turn"><a href="#chapter3">← Working with sound and pictures</a><a href="#chapter5">Asking two questions together →</a></div>
+</section><p><a href="#study4">Try the Chapter 4 review question →</a></p><div class="turn"><a href="#chapter3">← Working with sound and pictures</a><a href="#chapter5">Asking two questions together →</a></div>
 </main>
 </article>
 <article id="chapter5" hidden><div class="opener tone1" role="region" aria-label="Introduction"><small>Working with different evidence &nbsp; / &nbsp; Chapter 5 of 7</small>
@@ -295,6 +313,7 @@
 <blockquote>Can I search the web through my assistant every month without buying credits?</blockquote>
 <p>We excluded one-off signup offers and anonymous searches. “Unresolved” means the model couldn’t settle the question.</p>
 <div id="firstAnswers"></div>
+<p>The last column always shows the probability of “yes”. Exa gave “yes” 43.67%, “unresolved” 41.67% and “no” 14.67%. “Yes” came first by just two percentage points.</p>
 <p><b>What information would you want before relying on these answers?</b></p>
 <button id="reveal" aria-controls="condition" aria-expanded="false">See what I’d left out</button>
 <div id="condition" hidden>
@@ -336,8 +355,10 @@
 <details><summary>Inspect this packet’s sources</summary><div id="packetSources"></div></details></div>
 <p>With the fourth packet, unresolved narrowly won when we asked the first question alone. When we added the second question, yes won. We know the supplied passages stayed the same. Would we see that switch again?</p>
 <p>Packets two and three were identical. That gave us three distinct sets of visible evidence. We can’t reconstruct everything the service used internally.</p>
-<p> In a follow-up, we repeated both requests for the fourth set three more times each, starting with the pair. Every time, the first question alone gave “unresolved” and the pair gave “yes” for the allowance. This happened on one set of passages. If I’m going to ask two questions together, that’s how I’d test them. <a href="#cost">Grouping questions can also affect the bill.</a></p>
-</section><div class="turn"><a href="#chapter4">← Looking up a missing fact</a><a href="#chapter6">Making decisions from search results →</a></div>
+<p>In a follow-up, we repeated both requests for the fourth set three more times each, starting with the pair. Every time, the first question alone gave “unresolved” and the pair gave “yes” for the allowance. This happened on one set of passages. If I’m going to ask two questions together, that’s how I’d test them. <a href="#cost">Grouping questions can also affect the bill.</a></p>
+<h3>Would I let my assistant search on this account?</h3>
+<p>If I had to keep the bill at zero, I’d check the allowance on the account first. In December 2026, Parallel’s plan table tied the monthly $5 credit to a payment card. Its spending alert could warn me while requests kept running. I’d need a way to stop them before they cost me money. We checked the documents and never tested a live bill.</p>
+</section><p><a href="#study5">Try the Chapter 5 review question →</a></p><div class="turn"><a href="#chapter4">← Looking up a missing fact</a><a href="#chapter6">Making decisions from search results →</a></div>
 </main>
 </article>
 <article id="chapter6" hidden><div class="opener tone1" role="region" aria-label="Introduction"><small>Working with different evidence &nbsp; / &nbsp; Chapter 6 of 7</small>
@@ -347,21 +368,27 @@
 <h2>Which card does the rule cover?</h2>
 <p>Imagine you visited New York, showed your passport and proof of your home address, and converted your temporary online card into a Visitor Card in person. You’re back overseas. Your Visitor Card is still valid.</p>
 <blockquote>Can you start a new ebook loan from home?</blockquote>
-<p>Exa let me supply two things separately. I wrote search words to find pages, then a question to answer using passages from those pages. I got one answer across five results. We tried two searches of NYPL’s own pages. We kept the question the same. We asked for “yes” or “no” when the evidence settled it and “unresolved” otherwise. Try the more specific search first. Read the titles, make your own call, then reveal both answers.</p>
+<p>Exa let me supply two things separately. I wrote search words to find pages, then a question to answer using passages from those pages. I got one answer across five results. We tried two searches of NYPL’s own pages. We kept the question the same. We asked for “yes” or “no” when the evidence settled it and “unresolved” otherwise. Try the more specific search first. Read the passages below. Would you approve the loan, decline it or ask a librarian? Then reveal the two answers.</p>
 <div class="panel"><small>Exa · Direct API · Five results per search</small>
 <div id="terms" class="switch" role="group" aria-label="Search wording"><button>Search for temporary card</button><button>Search for converted card</button></div><small>Search words</small><p id="queryText"></p><small>Question for the model</small><p>Can I start a new ebook loan from abroad with my converted Visitor Card?</p>
-<details open><summary>Inspect the first five results</summary><div id="nyLinks"></div></details>
+<div class="readout"><small>From the first search with these words</small>
+<p>The <a href="https://www.nypl.org/help/library-card">application page</a> says the temporary card “does not provide access to e-books”. It also says to convert that card in person.</p>
+<p id="visitorFAQ">The <a href="https://libguides.nypl.org/dorot/planningavisit">visitor FAQ</a> says the converted card is valid for three months and allows use of library materials “during your visit to New York”.</p>
+<p>Which part applies to someone who has already gone home?</p></div>
+<details><summary>Inspect the first five results</summary><div id="nyLinks"></div></details>
 <details id="verdict"><summary>Reveal the first answer</summary><div id="nyFirst"></div><button id="again" class="minor" aria-expanded="false" aria-controls="nySecond">Reveal the repeat</button>
 <div id="nySecond" hidden aria-live="polite"></div></details>
 <details><summary>See the API request and both recorded answers</summary><pre tabindex="0" id="nyJSON"></pre></details></div>
+<details><summary>What I’d do with these two answers</summary>
 <p>The more specific search found <a href="https://libguides.nypl.org/dorot/planningavisit">an additional FAQ</a> each time. The two direct calls using those words sent identical requests and returned the same five result objects, down to the order and highlights. The first time, “no” narrowly won. The next time, “unresolved” won. The returned passages match, but we can’t see everything the model used internally.</p>
-<p>I can see why this question is tricky. The <a href="https://www.nypl.org/help/library-card">application page</a> describes an ebook restriction on the <a href="#look">temporary card</a>. Our visitor converted it. The extra FAQ includes visitors among the people who can get a card, but our visitor has left. The <a href="https://www.nypl.org/help/library-card/terms-conditions">terms</a> tell us how long a Visitor Card lasts. I couldn’t find an explicit answer in those passages about starting a new loan after leaving.</p>
+<p>I can see why this question is tricky. The <a href="https://www.nypl.org/help/library-card">application page</a> describes an ebook restriction on the <a href="#look">temporary card</a>. Our visitor converted it. The FAQ describes what a visitor can do in New York. I couldn’t find an explicit answer in those passages about starting a new loan after leaving.</p>
 <p>If my app declines a request when the answer is no and sends it to a librarian when the answer is unresolved, two readers in identical circumstances could have very different experiences. I’d send both of these close calls to the librarian.</p>
+</details>
 <h3 id="routes">Was it the way we connected?</h3>
 <p>I can ask my assistant to use a tool through MCP, a way to connect it to an outside service, or a developer can call the provider’s web API directly. Would we get the same answers?</p>
 <div class="panel"><small>Exa · New ebook loan overseas</small><div id="routeTable"></div><p>Each route disagreed with itself on the converted-card search. If we’d stopped after just one comparison, we might have blamed the connection.</p></div>
 <details><summary>Compare all 12 matched requests</summary><p>We alternated which route went first. Some requests asked two questions, giving us 16 pairs of answers. The routes chose the same label 14 times. Each route agreed with its own repeats in seven of eight comparisons. Only one pair across routes had an identical complete answer, including probabilities and confidence.</p><div id="pairTable"></div><p>Six of the 12 request pairs returned identical complete result or citation arrays. Matching visible results tells us nothing conclusive about hidden context. These few calls can’t establish that either route is more reliable.</p></details>
-</section><div class="turn"><a href="#chapter5">← Asking two questions together</a><a href="#chapter7">What would I use? →</a></div>
+</section><p><a href="#study6">Try the Chapter 6 review question →</a></p><div class="turn"><a href="#chapter5">← Asking two questions together</a><a href="#chapter7">What would I use? →</a></div>
 </main>
 </article>
 <article id="chapter7" hidden><div class="opener tone2" role="region" aria-label="Introduction"><small>Putting it to use &nbsp; / &nbsp; Chapter 7 of 7</small>
@@ -392,7 +419,7 @@
 <section id="cost"><div class="eyebrow">Cost</div>
 <h2>What does the next question cost?</h2>
 <blockquote>“My replacement card was due yesterday. I fly tonight and have no other way to pay.”</blockquote>
-<p>Is the card late? Which team should help? How urgent is it? If we ask separately, we send the message three times. In a single request we send it once.</p>
+<p>Has the customer waited longer than expected? Which team should help? How urgent is it? If we ask separately, we send the message three times. In a single request we send it once.</p>
 <p>Providers break the text into small pieces called <strong>tokens</strong>. A token might be a word or part of one. Fewer input tokens can mean a smaller bill. We tried both ways on 24 short messages, then repeated the exercise after adding the same longer chat to each one.</p>
 <div class="panel"><div class="eyebrow">Input tokens saved by grouping three questions</div><div class="switch" id="size" role="group" aria-label="Length of the conversation"><button>Short messages</button><button>Longer chats</button></div><div id="saving" aria-live="polite"></div><p class="fine">Three runs, 72 sets of answers per format. Each bar compares the input token count for one combined request with the total for three separate ones.</p></div>
 <p>Grouping questions can also change the answers. We scored urgency on a scale from 0 (general information) to 1 (routine help) to 2 (immediate attention).</p>
@@ -418,10 +445,13 @@
 <p>I wouldn’t. I’d ask what happened when the download stopped. We’d asked about a completed step. A customer who tried and failed still deserves a better reply.</p>
 <details><summary>See all twelve messages and our expectations</summary><p>We wrote down the expected answers before each set. We tried the first wording twice on the first six cases. Both runs agreed. We revised it after seeing those answers, then tried the revision once on each case. On the six new messages we tried both wordings once, alternating which went first.</p><div id="reviewTable"></div><p>The revision matched our expectations on all twelve examples. We wrote the cases ourselves. This doesn’t tell us how often the check would help real customers.</p></details>
 <h3>Try your own version</h3>
-<div class="panel"><div class="eyebrow">Try this in your own AI chat</div><p id="try">Customer — “I’ve reinstalled the app twice and I still can’t log in.”<br><br>Draft reply — “Please reinstall the app and try again.”<br><br>Does the reply ask the customer to repeat something they’ve already tried? Count an action they say they completed. Exclude steps they’ve only asked about. Answer yes or no and quote the words you used.</p><button id="copy">Copy example</button></div>
+<div class="panel"><div class="eyebrow">Try this in your own AI chat</div><p id="try">Customer — “I’ve reinstalled the app twice and I still can’t log in.”<br><br>Draft reply — “Please reinstall the app and try again.”<br><br>Does the reply ask the customer to repeat a step they say they completed? Count an action they say they completed. Exclude steps they’ve only asked about. Answer yes or no and quote the words you used.</p><button id="copy">Copy example</button></div>
 <p>Replace the customer’s message with “I still can’t log in. Should I reinstall the app?” Keep the draft reply. I’d expect the first case to be flagged and the second to pass.</p>
+<p>Now try “The download stopped halfway through.” Ask about a step the customer <em>completed</em>, then change that word to <em>attempted</em> and adjust the rule to count failed attempts. Which question would have helped this customer?</p>
+<h3>What I’d use first</h3>
+<p>If the dates are already in my database, I’d compare them in code. If a promise is buried in a chat, I’d ask the model to show me the words. If a rule is missing, I’d look it up. If the missing detail is what someone tried, I’d ask them.</p>
 <p>When I first heard about Jev, I was curious about the model. Now I keep thinking about the person who has to type “I’ve already done that.” That’s the exchange I’d like to save them.</p>
-<p><a href="#study">Test yourself with one question from each chapter →</a></p>
+<p><a href="#study7">Try the Chapter 7 review question →</a></p>
 </section><div class="turn"><a href="#chapter6">← Making decisions from search results</a><a href="#cover">Contents →</a></div>
 </main>
 </article>
@@ -432,37 +462,37 @@
 <p>Pick a question. Say what you’d do before you open my answer. If you’d make a different choice, what would you need to know?</p>
 </div>
 <main>
-<section>
+<section id="study1">
 <small>Chapter 1 · The bank</small>
 <h2>It’s Friday morning. The bank said “by Friday”. Would you chase the delivery team?</h2>
 <details><summary>How I’d decide</summary><p>I’d reply to the customer. Under the rule we chose, the bank still has today to deliver. A promise of Friday at 9 am would change what I’d check.</p><a href="#ask">Read the deadline rule →</a></details>
 </section>
-<section>
+<section id="study2">
 <small>Chapter 2 · The inbox</small>
 <h2>The new list is one message shorter. Can you tell how many people lost their place?</h2>
 <details><summary>Compare the lists</summary><p>I’d look at the names on both lists. In our example 16 messages dropped off and 15 others came in. The totals hide that exchange. We don’t know how many individual people wrote those messages.</p><a href="#reviewList">See which messages moved →</a></details>
 </section>
-<section>
+<section id="study3">
 <small>Chapter 3 · The invitation</small>
 <h2>The transcript gives no booking instructions. Should you add a spoken note?</h2>
-<details><summary>What I’d check first</summary><p>I’d look at the slide. If it tells viewers how to book, I can read that out. If it doesn’t, I need to find out how to book before I record anything.</p><a href="#sound">Listen to the invitation →</a></details>
+<details><summary>What I’d check first</summary><p>I’d look at the slide. If it tells viewers how to book, I can read that out. If it doesn’t, I need to find out how to book before I record anything.</p><a href="#sound">Listen first to the invitation →</a></details>
 </section>
-<section>
+<section id="study4">
 <small>Chapter 4 · The library</small>
 <h2>Two checklists disagree about proof of address. Must you settle the disagreement today?</h2>
 <details><summary>Try a particular visitor</summary><p>In our fictional library, a passport and proof of address satisfy both checklists. I could issue that visitor a card today. I’d still clear up the policy for the next visitor.</p><a href="#library">Change the documents →</a></details>
 </section>
-<section>
+<section id="study5">
 <small>Chapter 5 · The bill</small>
 <h2>You’re willing to register a card, but you can’t spend a cent. Is a free allowance enough?</h2>
 <details><summary>What I’d ask</summary><p>What happens after the allowance runs out? I’d want requests to stop before I incur a charge. An alert could arrive too late.</p><a href="#second">Ask both questions →</a></details>
 </section>
-<section>
+<section id="study6">
 <small>Chapter 6 · The search</small>
 <h2>You saved all five search results. Can you promise the next visitor the same decision?</h2>
 <details><summary>What happened on the repeat</summary><p>I couldn’t promise that. We saw matching search results and two different answers. I’d keep the question, evidence and answer together, and arrange a review for cases like this.</p><a href="#repeat">Inspect the repeat →</a></details>
 </section>
-<section>
+<section id="study7">
 <small>Chapter 7 · The reply</small>
 <h2>A reinstall failed halfway through. Is “please reinstall” asking someone to repeat a completed step?</h2>
 <details><summary>Would I send the reply?</summary><p>No step was completed. The customer has already tried, though. I’d ask where the download stopped. What would happen if we changed the check to ask about attempts?</p><a href="#own">Review the replies →</a></details>
@@ -473,7 +503,7 @@
 <article id="credits" hidden>
 <main>
 <h1>About this guide</h1><p>I keep this guide so I can come back to the questions as the models change. You can try every example here without sending anything to a model. Your browser remembers the last chapter you opened on this device when local storage is available.</p>
-<h2>What’s changed</h2><p><b>22 December 2026</b> · The guide now has seven chapters. You can listen to the invitation on its own, compare a library rule with a web search, try a second question about a bill and review a reply before it goes out.</p>
+<h2>What’s changed</h2><p><b>22 December 2026</b> · The guide now has seven chapters. You can show or hide the slide while the invitation plays, compare a library rule with a web search, try a second question about a bill and review a reply before it goes out.</p>
 <footer>
 <aside aria-label="Funding and last review"><p>I pay for my own usage and receive no payment from these providers. Including a provider here doesn’t imply that I endorse it or that it endorses this guide. This guide reflects the experiments I conducted and the capabilities and pricing I could verify in December 2026. Things change, and I revisit them from time to time.</p></aside>
 <h2>Follow the evidence</h2><p>This is a personal survey. The examples are drawn from saved experiments, with proposed actions explained alongside them. They aren’t a ranking of providers.</p>

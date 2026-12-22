@@ -104,6 +104,40 @@ function openPage(){
  meter()
 }
 function meter(){el('progress').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}
-window.addEventListener('hashchange',openPage);window.addEventListener('scroll',meter);openPage()
-film.addEventListener('play',()=>el('solo').pause())
-el('solo').addEventListener('play',()=>film.pause())
+window.addEventListener('hashchange',openPage);window.addEventListener('scroll',meter);
+
+const media=[el('solo'),film,el('other')]
+for(const active of media)active.addEventListener('play',()=>media.forEach(m=>{if(active!==m)m.pause()}))
+el('videos').ontoggle=()=>{if(!el('videos').open){film.pause();el('other').pause()}}
+window.addEventListener('hashchange',()=>el('other').pause())
+function flipSlide(show,play){
+ media.forEach(m=>m.pause())
+ el('watch').hidden=!show
+ write('listenLabel',show?'2 · Same sound with the slide':'1 · Sound only')
+ write('prompt',show?'What does the slide add? Try removing the registration line while you listen.':'When is the event? Can you tell how to register?')
+ write('flip',show?'Hide the slide and play sound only':'Show the slide and play again')
+ el('flip').setAttribute('aria-expanded',String(show))
+ if(show)el('slides').firstElementChild.click()
+ const clip=el('solo')
+ clip.currentTime=0
+ if(play){
+  el('invite').scrollIntoView({block:'start'})
+  clip.play().catch(()=>write('playNote','Use the audio player to hear the invitation.'))
+ }
+}
+el('flip').onclick=()=>flipSlide(el('watch').hidden,true)
+el('solo').addEventListener('playing',()=>write('playNote',''))
+function matchLink(){
+ if(location.hash==='#watch'||location.hash==='#sound'){
+  flipSlide(location.hash==='#watch',false)
+  if(location.hash==='#watch')write('prompt','Press play below the slide. What can you see that the host never says?')
+  el('invite').scrollIntoView({block:'start'})
+ }
+}
+window.addEventListener('hashchange',matchLink)
+for(const link of document.querySelectorAll('a[href="#watch"],a[href="#sound"]'))link.addEventListener('click',()=>{if(location.hash===link.hash)setTimeout(matchLink,0)})
+openPage();matchLink()
+
+window.addEventListener('load',()=>{
+ if(['#sound','#watch'].includes(location.hash))requestAnimationFrame(()=>el('invite').scrollIntoView({block:'start'}))
+})

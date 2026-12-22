@@ -63,3 +63,26 @@ audio{width:100%}nav .spine{gap:12px}nav .spine a:not(:first-child){padding:15px
 #study section{padding:36px 0}
 #study section h2{font-size:clamp(27px,4vw,36px);margin:12px 0 22px}
 #checkAnswer p{margin:10px 0 0}
+#invite{margin-top:16px;padding:18px}
+#invite p{margin:8px 0 12px}
+#invite small{margin:0 0 10px}
+#flip{display:block;margin:9px 0 12px;width:100%}
+#invite #words{margin:10px 0 0}
+#invite #playNote:empty{display:none}
+#chapter3 .opener{padding-top:25px;padding-bottom:20px}
+#chapter3 #sound{padding-top:25px}
+#chapter3 .local{margin-top:10px;padding-top:10px}
+#chapter3 .opener h1{margin:8px 0}
+#chapter3 .opener p{margin:10px 0}
+#sound h2{margin:0 0 10px}
+#sound>p:first-of-type{margin:8px 0}
+
+#still{display:block;width:100%;border-radius:5px}
+#invite{max-width:620px;margin:auto}
+#invite #slides{margin:8px 0 10px}
+#flip{background:transparent;color:#154534;border:1px solid #154534}
+#invite #solo{display:block}
+#invite #prompt{margin-bottom:12px}
+#invite #listenLabel{margin:0}
+
+#invite #watch{scroll-margin-top:120px}

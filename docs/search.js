@@ -129,6 +129,7 @@ el('packet').onchange=replay;replay()
 toggle('again','nySecond','Reveal the repeat','Hide the repeat')
 group('terms',1,i=>{
  const k='Nd'+i,b='Nd'+(3-i)
+ el('visitorFAQ').hidden=!i
  el('verdict').open=false;write('queryText','“'+trials[k].request.query+'”')
  html('nyFirst','<small>First call · New loan abroad?</small>'+read(k,'ebook'))
  list('nyLinks',[['Returned in this order',k]])
