@@ -32,7 +32,7 @@ Open [the local guide](http://127.0.0.1:8000/). Stop the server with Control-C.
 
 ## How the guide works
 
-The static site lives in `docs/` and needs no build step. The browser uses JavaScript and remembers only the last chapter in local storage when available.
+The static site lives in `docs/` and needs no build step. The interactive examples use JavaScript. Each chapter has a direct link you can bookmark.
 
 - `index.html` contains the text, examples, illustrations, credits and source links.
 - `guide.js`, `book.js`, `search.js`, `guide.css` and `book.css` control the interactions and presentation.

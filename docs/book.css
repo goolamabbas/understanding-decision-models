@@ -51,7 +51,6 @@ article .opener.tone0{background:#113f36!important}article .opener.tone1{backgro
 .pending{padding:20px;border-left:4px solid #b36c2d;background:#f8e7c6;margin:28px 0}.pending small{color:#78401b}
 audio{width:100%}nav .spine{gap:12px}nav .spine a:not(:first-child){padding:15px 10px}
 @media(max-width:620px){nav .spine small{display:none}nav .spine{gap:0}nav .spine a:not(:first-child){padding:14px 6px}}
-#resume{display:block;margin:0 0 16px;font-weight:600;font-size:16px}
 #current{text-align:right;max-width:38%}
 #checkAnswer:not(:empty){margin-top:16px;padding:14px;background:#e6f1e8}
 #credits h1{font-size:clamp(38px,6vw,64px);margin-top:42px}

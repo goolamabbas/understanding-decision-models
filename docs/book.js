@@ -85,16 +85,6 @@ function openPage(){
  document.querySelectorAll('article').forEach(a=>a.hidden=a!==page)
  const current=page.querySelector('h1').textContent
  write('current',page.id==='cover'?'A living guide':current)
- try{
-  const key='understanding-decision-models:lastChapter'
-  if(page.id.startsWith('chapter'))localStorage.setItem(key,page.id)
-  const last=localStorage.getItem(key)
-  if(/^chapter[1-7]$/.test(last)){
-   el('resume').hidden=false
-   el('resume').href='#'+last
-   write('resume','Return to chapter '+last.slice(-1)+' · '+el(last).querySelector('h1').textContent+' →')
-  }
- }catch{}
  if(page.id!=='chapter3')film.pause();el('solo').pause()
  if(t.tagName==='DETAILS')t.open=true
  document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+page.id?'page':'false'))
