@@ -116,6 +116,14 @@ function billing(){
  let s=el('service').value,keys=(more?[1,2]:[0,3]).map(i=>s+i)
  write('addedQ',more?'Also ask whether a monthly limit can stop further billable searches.':'Only the question about the allowance.')
  html('billResult','<small>Allowance · Two recorded attempts</small>'+keys.map(k=>'<div class="row"><b>'+pick(k)+'</b><span>Model’s % for yes '+pct(get(k).probabilities.supported)+'</span></div><div class="track"><div style="width:'+get(k).probabilities.supported*100+'%"></div></div>').join('')+(more?'<p>Can the limit stop requests? <b>'+pick(keys[0],'cap')+'</b> on both attempts.</p>':''))
+ const judge=el('service').selectedOptions[0].textContent.split(' · ')[0]
+ const a=pick(s+'0'), b=pick(s+'1')
+ const comparison=a===b
+  ? judge+' gave the same answer about the Parallel allowance whether we asked one question or two. It chose “'+a+'” all four times.'
+  : judge+' chose “'+a+'” both times we asked about the Parallel allowance alone and “'+b+'” both times we also asked about the limit.'
+ const note=document.createElement('p')
+ note.textContent=comparison
+ el('billResult').append(note)
  write('billRaw',pretty({request:trials[keys[0]].request,first:trials[keys[0]].answers,repeat:trials[keys[1]].answers}))
  list('billSources',[['Alone',s+'0'],['Together',s+'1']])
 }
@@ -123,7 +131,13 @@ el('service').onchange=billing;group('moreQ',0,i=>{more=i;billing()})
 function replay(){
  const i=el('packet').selectedIndex
  table('replays',['Recorded result','Alone','Together'],[['Answer',pick('R'+i+'A'),pick('R'+i+'B')],...['supported','unresolved','ruled_out'].map(k=>[labels[k],...['A','B'].map(l=>pct(get('R'+i+l).probabilities[k]))])])
- list('packetSources',[['Packet '+(i+1),'G'+i]])
+ const first=pick('R'+i+'A'), second=pick('R'+i+'B')
+ const note=document.createElement('p')
+ note.textContent='Set '+(i+1)+' · '+(first===second
+  ? 'Perplexity answered “'+first+'” both ways. The probability of “yes” changed.'
+  : 'Perplexity went from “'+first+'” to “'+second+'” when we added the spending question. The passages stayed the same.')
+ el('replays').append(note)
+ list('packetSources',[['Set '+(i+1),'G'+i]])
 }
 el('packet').onchange=replay;replay()
 toggle('again','nySecond','Reveal the repeat','Hide the repeat')

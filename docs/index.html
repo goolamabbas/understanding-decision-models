@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Understanding Decision Models · Yusuf Goolamabbas</title><meta name="referrer" content="no-referrer">
 <meta name="description" content="Try seven interactive chapters about what AI can decide from conversations, recordings and search results. Explore the saved questions and answers.">
-<link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="book.css?v=slides">
+<link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="book.css?v=queues">
 <script defer src="records.js"></script>
 <script defer src="recordings.js"></script>
 <script defer src="guide.js?v=slides"></script>
 <script defer src="dataset.js"></script>
-<script defer src="search.js?v=slides"></script>
+<script defer src="search.js?v=queues"></script>
 <script defer src="checks.js"></script>
 <script defer src="book.js?v=slides"></script>
 </head><body id="top"><nav aria-label="Book"><div class="spine"><a href="#cover">Contents</a><a href="#chapter1" aria-label="Chapter 1. Getting to know decision models" title="Getting to know decision models">1</a><a href="#chapter2" aria-label="Chapter 2. Deciding what counts" title="Deciding what counts">2</a><a href="#chapter3" aria-label="Chapter 3. Working with sound and pictures" title="Working with sound and pictures">3</a><a href="#chapter4" aria-label="Chapter 4. Looking up a missing fact" title="Looking up a missing fact">4</a><a href="#chapter5" aria-label="Chapter 5. Asking two questions together" title="Asking two questions together">5</a><a href="#chapter6" aria-label="Chapter 6. Making decisions from search results" title="Making decisions from search results">6</a><a href="#chapter7" aria-label="Chapter 7. What would I use?" title="What would I use?">7</a><small id="current"></small></div><div id="progress"></div></nav>
@@ -336,14 +336,15 @@
 <section id="second"><small>Parallel</small>
 <h2>Could asking about my bill change the answer about free searches?</h2><p>Let’s go back to the account description that says nothing about a payment card. Parallel lets me describe the account and send questions with it. The service looks for sources and returns an answer to each question.</p>
 <p>We asked about free searches twice on their own and twice alongside a question about spending limits. We tried both ways through an assistant using MCP and directly through the service’s API, the interface a program uses to send a request.</p>
-<p> “Yes” means the evidence supports the claim. “No” means it rules it out. “Unresolved” leaves the question open. Each percentage shows the probability the model assigned to “yes”.</p><div class="panel"><small>Same account · No card information supplied</small>
+<p> “Yes” means the evidence supports the claim. “No” means it rules it out. “Unresolved” leaves the question open. Each percentage shows the probability the model assigned to “yes”.</p><div class="panel"><small>Parallel account · No card information supplied</small>
 <blockquote>Can I use a recurring free allowance for signed-in searches?</blockquote>
 <div id="moreQ" class="switch" role="group" aria-label="Questions in the request"><button>Ask this alone</button><button>Ask about a limit too</button></div>
 <p id="addedQ"></p>
-<label for="service">Whose answers would you like to see?</label><select id="service"><option value="Pm">Parallel · MCP</option><option value="Pd">Parallel · Direct API</option><option value="Em">Exa · MCP</option><option value="Ed">Exa · Direct API</option><option value="G">Perplexity · API with grounding</option></select>
+<label for="service">Which service should assess the Parallel account?</label><select id="service"><option value="Pm">Parallel · MCP</option><option value="Pd">Parallel · Direct API</option><option value="Em">Exa · MCP</option><option value="Ed">Exa · Direct API</option><option value="G">Perplexity · API with grounding</option></select>
 <div id="billResult" aria-live="polite"></div>
 <details><summary>Inspect this request and both attempts</summary><pre tabindex="0" id="billRaw"></pre></details>
 <details><summary>Compare the two sets of sources</summary><p>These are the first calls for each setting. The links open current pages. The answers use the evidence returned in December 2026.</p><div id="billSources"></div></details></div>
+<h3>What happened in the four Parallel calls on each route?</h3>
 <p>Parallel went from yes to unresolved, repeated unresolved, then went back to yes when we removed the second question. We saw that sequence both inside the assistant and through a direct API call.</p>
 <p>We left the card detail out of all four requests. That omission alone can’t explain why Parallel changed its answer.</p>
 <p>Parallel had already found a reference to the card. Adding the second question brought in a second mention in the pricing table, along with <a href="https://docs.parallel.ai/resources/faqs">the FAQ explaining that the limit sends an alert</a>. It won’t stop requests. Both the questions and the visible evidence changed.</p>
@@ -351,12 +352,13 @@
 <section id="fixed">
 <h2>What if we use exactly the same passages?</h2>
 <p>To separate the search from the decision, we took each set of search snippets that Perplexity returned, switched web search off and fed the same text back twice. Only the second request in each comparison included the question about a spending limit.</p>
-<div class="panel"><small>Perplexity · Web search off</small><label for="packet">Choose the saved evidence</label><select id="packet"><option>1 · First single question</option><option>2 · First pair</option><option>3 · Second pair</option><option selected>4 · Last single question</option></select>
+<div class="panel"><small>Perplexity · Web search off</small><label for="packet">Which set of passages should Perplexity read?</label><select id="packet"><option>1 · First single question</option><option>2 · First pair</option><option>3 · Second pair</option><option selected>4 · Last single question</option></select>
 <p>Can I use a recurring free allowance for signed-in searches? Compare the probability assigned to yes.</p><div id="replays" aria-live="polite"></div>
-<details><summary>Inspect this packet’s sources</summary><div id="packetSources"></div></details></div>
-<p>With the fourth packet, unresolved narrowly won when we asked the first question alone. When we added the second question, yes won. We know the supplied passages stayed the same. Would we see that switch again?</p>
-<p>Packets two and three were identical. That gave us three distinct sets of visible evidence. We can’t reconstruct everything the service used internally.</p>
-<p>In a follow-up, we repeated both requests for the fourth set three more times each, starting with the pair. Every time, the first question alone gave “unresolved” and the pair gave “yes” for the allowance. This happened on one set of passages. If I’m going to ask two questions together, that’s how I’d test them. <a href="#cost">Grouping questions can also affect the bill.</a></p>
+<details><summary>Inspect the sources for this set</summary><div id="packetSources"></div></details></div>
+<h3>What changed across the four sets?</h3>
+<p>Only set 4 produced a different answer when we added the spending question. Sets 2 and 3 contained identical passages, so we had three distinct sets of evidence.</p>
+<p>We repeated both requests for set 4 three more times each. Every time, the allowance question alone got “unresolved”. Asked alongside the spending question, it got “yes”. The supplied text stayed the same. We can’t see everything the service did internally.</p>
+<p>If I’m going to ask two questions together, that’s how I’d test them. <a href="#cost">Grouping questions can also affect the bill.</a></p>
 <h3>Would I let my assistant search on this account?</h3>
 <p>If I had to keep the bill at zero, I’d check the allowance on the account first. In December 2026, Parallel’s plan table tied the monthly $5 credit to a payment card. Its spending alert could warn me while requests kept running. I’d need a way to stop them before they cost me money. We checked the documents and never tested a live bill.</p>
 </section><p><a href="#study5">Try the Chapter 5 review question →</a></p><div class="turn"><a href="#chapter4">← Looking up a missing fact</a><a href="#chapter6">Making decisions from search results →</a></div>
@@ -410,7 +412,7 @@
 <div class="panel"><p class="context"><b>Customer on Thursday</b> · “It still hasn’t arrived.”</p><div class="set"><span>Promised delivery</span><div class="switch" id="compare" role="group" aria-label="Promised delivery for the five-model comparison"><button>Wednesday</button><button>Friday</button></div></div>
 <table><thead><tr><th>Model</th><th>Sounds concerned?</th><th>Deadline passed?</th></tr></thead><tbody id="bank"></tbody></table><p id="bankNote" class="fine" aria-live="polite"></p></div>
 <p>Across four versions of the conversation, three runs and five model versions, all 60 deadline answers agreed with the calendar at a 50% threshold. On the two Thursday conversations, Gemini alone put the chance of concern below 50% both times. We have no independent measure of the customer’s feelings.</p>
-<h3>Would the AI you already use do just as well?</h3>
+<h3 id="cash">Would the AI you already use do just as well?</h3>
 <p>We tried a different job on 3,080 messages from Banking77, a collection of banking enquiries grouped by topic. Find reports of cash machines paying out the wrong amount. Banking77 puts 40 messages in that category, so we had something to compare our lists against.</p>
 <blockquote>“I asked for 100 but only got 20.”</blockquote>
 <p>All four AI models picked up this message. A search for words like “cash”, “ATM” and “withdraw” missed it. Without more context I couldn’t be sure it was about a cash machine either.</p>
@@ -422,7 +424,22 @@
 <tr><th>Gemini 3.5 Flash-Lite</th><td>38</td><td>6</td><td>14.58¢</td></tr></tbody></table>
 <p class="fine">“Others flagged” counts messages filed under other topics. Costs cover model calls for the whole inbox at the rates used on 19 December 2026.</p>
 <p>Flash-Lite is a general-purpose language model. We asked it to answer in structured JSON. It and Perplexity each left 44 messages to read, with 43 in common. Flash-Lite cost about 18 times as much. Across this inbox the difference was about 14 US cents.</p>
-<p>I’d want to read the two messages they disagreed about before switching. And I’d look at the cases both missed. One of the 40 asks about a declined withdrawal. Our instructions specifically excluded those.</p>
+<h3 id="disagreement">Which of these two would you investigate?</h3>
+<p>These are the two messages the lists disagreed on, exactly as written. You’re filling a queue for cash machines that paid out a different amount from what the customer requested or was charged. Count partial payouts. Leave out fees, exchange rates, declined withdrawals and cases where no cash came out.</p>
+<p>What would you do with each message? You can change your mind. Your choices stay on this page.</p>
+<fieldset class="cashChoice">
+<legend>Message 1</legend>
+<blockquote>“Where is the money I pushed it's on my mobile app as being withdrawn.”</blockquote>
+<div><label><input type="radio" name="atm1" value="0"> Add to this queue</label><label><input type="radio" name="atm1" value="1"> Leave out</label><label><input type="radio" name="atm1" value="2"> Ask first</label></div></fieldset>
+<fieldset class="cashChoice">
+<legend>Message 2</legend>
+<blockquote>“I took out money from a transaction machine and it exchanged the wrong dollar value amount from another currency!”</blockquote>
+<div><label><input type="radio" name="atm2" value="0"> Add to this queue</label><label><input type="radio" name="atm2" value="1"> Leave out</label><label><input type="radio" name="atm2" value="2"> Ask first</label></div></fieldset>
+<details id="cashReveal"><summary>See who flagged each message and how Banking77 filed it</summary>
+<p><b>Message 1 · Gemini 3.5 Flash-Lite alone flagged it.</b> Banking77 filed it under “Wrong amount of cash received”. The customer reports a withdrawal in the app, but the customer never says what came out of the machine. I’d ask, “How much did you ask for, and how much cash did you get?”</p>
+<p><b>Message 2 · Perplexity Standard 1.3 alone flagged it.</b> Banking77 filed it under “Wrong exchange rate for cash withdrawal”. I’d send it to the team that checks currency conversions. If the machine also dispensed the wrong number of notes, I’d investigate that separately.</p>
+<p>Flash-Lite agreed with Banking77 on both. That still leaves me with a question for the first customer. And I’d read the cases both models missed. One of the 40 asks about a declined withdrawal, which our instructions explicitly excluded.</p>
+</details>
 <details><summary>What if you switch to a cheaper version?</summary><p>We asked a different question about the same 3,080 messages. Had the customer already waited longer than expected? We counted reported delays and excluded routine questions about timing. At a 50% threshold, Perplexity Standard 1.3 flagged 203 messages. Flash 1.3 flagged 193. Only 174 were common to both. If we took the top 203 from each model instead, 24 messages would leave the list and 24 others would join. The right comparison depends on how the app uses the answers.</p></details>
 </section>
 <section id="cost"><div class="eyebrow">Cost</div>
@@ -469,6 +486,7 @@
 <small>Seven questions to come back to</small>
 <h1>Test yourself</h1>
 <p>Pick a question. Say what you’d do before you open my answer. If you’d make a different choice, what would you need to know?</p>
+<div class="local"><a href="#workshop">Try a new case · The pottery workshop</a></div>
 </div>
 <main>
 <section id="study1">
@@ -506,13 +524,30 @@
 <h2>A reinstall failed halfway through. Is “please reinstall” asking someone to repeat a completed step?</h2>
 <details><summary>Would I send the reply?</summary><p>No step was completed. The customer has already tried, though. I’d ask where the download stopped. What would happen if we changed the check to ask about attempts?</p><a href="#own">Review the replies →</a></details>
 </section>
+<section id="workshop">
+<small>Putting it together · A fictional case</small>
+<h2>Can you give Sam a refund?</h2>
+<p>You run a pottery studio. It’s Monday morning. Sam missed Saturday’s 10 am workshop and has just sent this message.</p>
+<blockquote>“I cancelled on Thursday. You didn’t reply until Friday. Why did you charge me?”</blockquote>
+<p>All times are local. Your assistant found a page saying “Cancel at least 48 hours in advance for a full refund.” It suggests refusing because the studio replied on Friday.</p>
+<p>Before you send anything, what would you ask Sam? What would you check for yourself? What can you promise now?</p>
+<details><summary>See what Sam can show you</summary>
+<p>Sam forwards an automated email from the studio. “We received your cancellation on Thursday at 9.42 am.”</p>
+<p>Is the time the studio received the cancellation the one that counts?</p></details>
+<details><summary>Read the terms attached to Sam’s booking</summary>
+<p>“We refund the full price if we receive your cancellation at least 48 hours before the workshop starts. The time on our automated receipt is the time we use.”</p></details>
+<details><summary>What I’d do and what would change my mind</summary>
+<p>The deadline was Thursday at 10 am. Sam’s receipt puts the cancellation 18 minutes before it. I’d match it to the booking, approve the refund and tell Sam why. I’d check the payment record before saying the money was already on its way.</p>
+<p>Friday was when we replied. The terms ask when we received the cancellation. What if the automated email said 10.18 am instead? Sam would be outside the automatic refund window. I’d check whether the studio could make an exception before promising one.</p>
+<p><a href="#message">Revisit the bank’s promise</a> or <a href="#beforeActing">check what the evidence supports</a>.</p>
+</details></section>
 <div class="turn"><a href="#cover">← Contents</a><a href="#credits">Sources and disclosure →</a></div>
 </main>
 </article>
 <article id="credits" hidden>
 <main>
 <h1>About this guide</h1><p>I keep this guide so I can come back to the questions as the models change. You can try every example here without sending anything to a model. Your browser remembers the last chapter you opened on this device when local storage is available.</p>
-<h2>What’s changed</h2><p><b>22 December 2026</b> · The guide now has seven chapters. You can show or hide the slide while the invitation plays, compare a library rule with a web search, try a second question about a bill and review a reply before it goes out.</p>
+<h2>What’s changed</h2><p><b>22 December 2026</b> · The guide now has seven chapters. You can show or hide the slide while the invitation plays, compare a library rule with a web search, try a second question about a bill and review a reply before it goes out. You can also <a href="#disagreement">read the two messages the models disagreed on</a> and <a href="#workshop">decide a refund case</a>.</p>
 <footer>
 <aside aria-label="Funding and last review"><p>I pay for my own usage and receive no payment from these providers. Including a provider here doesn’t imply that I endorse it or that it endorses this guide. This guide reflects the experiments I conducted and the capabilities and pricing I could verify in December 2026. Things change, and I revisit them from time to time.</p></aside>
 <h2>Follow the evidence</h2><p>This is a personal survey. The examples are drawn from saved experiments, with proposed actions explained alongside them. They aren’t a ranking of providers.</p>
